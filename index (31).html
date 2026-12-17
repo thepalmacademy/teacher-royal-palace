@@ -1,0 +1,3209 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TEACHER ROYAL PALACE — Smart Teaching &amp; Academic Management Hub</title>
+
+  <!-- Google Fonts: Inter & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Poppins', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            royal: 'var(--royal-blue)',
+            navy: 'var(--deep-navy)',
+            bright: '#2563EB',
+            emeraldBrand: 'var(--emerald-brand)',
+            gold: 'var(--gold)',
+            urgent: '#EF4444',
+            bgLight: '#F5F8FF',
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(8, 27, 69, 0.12)',
+            card: '0 4px 20px -4px rgba(18, 59, 139, 0.08)',
+            glow: '0 14px 35px -8px rgba(37, 99, 235, 0.35)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Font Awesome 6 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root {
+      --royal-blue: #123B8B;
+      --deep-navy: #081B45;
+      --emerald-brand: #10B981;
+      --gold: #F4B740;
+    }
+
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    h1, h2, h3, h4, .font-display { font-family: 'Poppins', system-ui, sans-serif; }
+
+    .hero-gradient {
+      background:
+        radial-gradient(ellipse 70% 60% at 80% 25%, rgba(37, 99, 235, 0.32) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 15% 85%, rgba(244, 183, 64, 0.18) 0%, transparent 55%),
+        linear-gradient(135deg, var(--deep-navy) 0%, var(--royal-blue) 58%, var(--deep-navy) 100%);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.10);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      transition: background 0.3s ease, backdrop-filter 0.3s ease, border-color 0.3s ease;
+    }
+    /* Glassmorphism Style Presets */
+    body.glass-frosted .glass-card {
+      background: rgba(255, 255, 255, 0.20);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+    }
+    body.glass-crystal .glass-card {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+    body.glass-solid .glass-card {
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    body.glass-gold .glass-card {
+      background: rgba(212, 168, 79, 0.18);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(240, 203, 117, 0.50);
+    }
+
+    @keyframes floatA {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes floatB {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(8px); }
+    }
+    .float-a { animation: floatA 5.5s ease-in-out infinite; }
+    .float-b { animation: floatB 6.8s ease-in-out infinite; }
+
+    /* Animated Hero Banner Crossfade & Text Entrance */
+    .hero-slide-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1.1s ease-in-out;
+    }
+    .hero-slide-bg.active {
+      opacity: 0.42;
+    }
+    @keyframes heroTextEnter {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-text-animate {
+      animation: heroTextEnter 0.65s ease-out both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-slide-bg, .hero-text-animate, .float-a, .float-b {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
+    /* Form I Timetable Exact Styling */
+    .tt-grid th, .tt-grid td {
+      border: 1.5px solid #1e293b;
+    }
+    .dark .tt-grid th, .dark .tt-grid td {
+      border: 1.5px solid #475569;
+    }
+    .recess-vertical {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      letter-spacing: 0.24em;
+      font-weight: 800;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .tt-grid th, .tt-grid td {
+        border: 1.5px solid #000 !important;
+        color: #000 !important;
+        background: #fff !important;
+      }
+      .tt-print-area {
+        background: #fff !important;
+        color: #000 !important;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-bgLight text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased transition-colors duration-200">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none no-print"></div>
+
+  <!-- =========================================================
+       1. LANDING PAGE VIEW
+       ========================================================= -->
+  <div id="landingView" class="min-h-screen flex flex-col">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+        <a href="#top" class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-royal text-gold flex items-center justify-center shadow-sm shrink-0">
+            <i class="fa-solid fa-crown text-lg"></i>
+          </div>
+          <div class="leading-tight truncate">
+            <span class="block font-display font-extrabold text-sm sm:text-base text-navy dark:text-white tracking-tight truncate">TEACHER ROYAL PALACE</span>
+            <span class="block text-[10px] font-semibold text-bright dark:text-gold truncate landing-school-name">The Palm Academy</span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+          <a href="#features" class="hover:text-royal dark:hover:text-gold transition" data-i18n="nav_features">Features</a>
+          <a href="#preview" class="hover:text-royal dark:hover:text-gold transition" data-i18n="nav_preview">Preview</a>
+          <a href="#about" class="hover:text-royal dark:hover:text-gold transition" data-i18n="nav_about">About</a>
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="toggleLanguage()" class="px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-globe text-royal dark:text-gold"></i>
+            <span class="lang-label">EN</span>
+          </button>
+          <button onclick="toggleTheme()" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="Toggle Theme">
+            <i class="fa-solid fa-moon dark:hidden text-navy text-sm"></i>
+            <i class="fa-solid fa-sun hidden dark:block text-gold text-sm"></i>
+          </button>
+          <button onclick="openAuthModal()" class="px-4 py-2 rounded-xl bg-royal hover:bg-navy text-white text-xs sm:text-sm font-bold shadow-glow transition flex items-center gap-2">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            <span data-i18n="btn_login">Login</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="top" class="relative overflow-hidden text-white pt-14 pb-20 sm:pt-20 sm:pb-28 bg-[#0B0B0C]" onmouseenter="pauseHeroAuto()" onmouseleave="resumeHeroAuto()">
+      <!-- Crossfade Background Photographs (5 Slides) -->
+      <div id="heroSlidesBg" class="absolute inset-0 pointer-events-none"></div>
+      <!-- Subtle Dark Obsidian / Deep Teal Gradient Overlay -->
+      <div class="absolute inset-0 bg-gradient-to-br from-[#0B0B0C]/90 via-[#12383D]/78 to-[#0B0B0C]/88 pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-[#D4A84F]/50 text-[#F0CB75] text-xs font-semibold">
+              <i class="fa-solid fa-sparkles"></i>
+              <span data-i18n="hero_badge">For Teachers, Coordinators, HODs &amp; Administrators</span>
+            </div>
+
+            <!-- Animated Slide Heading & Subheading -->
+            <div id="heroSlideText" class="min-h-[140px] sm:min-h-[168px] flex flex-col justify-center hero-text-animate">
+              <h1 id="heroSlideHeading" class="font-display font-extrabold text-3xl sm:text-5xl leading-[1.12] tracking-tight text-[#F8F7F4]">
+                GREAT TEACHERS INSPIRE <span class="text-[#F0CB75]">GREAT FUTURES.</span>
+              </h1>
+              <p id="heroSlideSubheading" class="text-[#F8F7F4]/90 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed mt-4">
+                Inspiring minds, shaping tomorrow.
+              </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+              <button onclick="openAuthModal()" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-[#D4A84F] hover:bg-[#F0CB75] text-[#0B0B0C] font-display font-bold text-sm shadow-xl transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                <span data-i18n="btn_access_portal">Access Teacher Portal</span>
+              </button>
+              <a href="#features" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl glass-card hover:bg-white/20 text-[#F8F7F4] font-semibold text-sm transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-compass text-[#F0CB75]"></i>
+                <span data-i18n="btn_explore">Explore Features</span>
+              </a>
+            </div>
+
+            <!-- Slide Controls: Prev/Next, Indicator Dots & 5s/10s Toggle -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+              <button onclick="prevHeroSlide()" aria-label="Previous slide" class="w-8 h-8 rounded-full glass-card hover:bg-[#D4A84F] hover:text-[#0B0B0C] flex items-center justify-center text-xs transition">
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+              <div id="heroDots" class="flex items-center gap-2"></div>
+              <button onclick="nextHeroSlide()" aria-label="Next slide" class="w-8 h-8 rounded-full glass-card hover:bg-[#D4A84F] hover:text-[#0B0B0C] flex items-center justify-center text-xs transition">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+              <div class="ml-1 inline-flex items-center rounded-full bg-black/40 border border-white/15 p-0.5 text-[11px] font-bold">
+                <button id="interval5Btn" onclick="setHeroInterval(5000)" class="px-2.5 py-1 rounded-full bg-[#D4A84F] text-[#0B0B0C] transition">5s</button>
+                <button id="interval10Btn" onclick="setHeroInterval(10000)" class="px-2.5 py-1 rounded-full text-slate-300 hover:text-white transition">10s</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Banner & Floating Cards -->
+          <div class="lg:col-span-6 relative">
+            <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-[#D4A84F]/35 bg-[#0B0B0C]/60">
+              <img
+                id="heroBannerImg"
+                src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1000&q=80"
+                onerror="this.src='https://placehold.co/900x600/12383D/F0CB75?text=Teacher+Royal+Palace'"
+                alt="Teachers inspiring students in a classroom"
+                class="w-full h-[320px] sm:h-[400px] object-cover opacity-95 transition-opacity duration-700"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0B0B0C]/85 via-[#0B0B0C]/20 to-transparent"></div>
+              <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between text-[#F8F7F4]">
+                <div>
+                  <p class="text-[11px] uppercase tracking-widest text-[#F0CB75] font-bold landing-school-name">The Palm Academy</p>
+                  <p id="heroCardCaption" class="font-display font-bold text-lg">Inspiring Minds in the Classroom</p>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-emeraldBrand text-white text-xs font-bold flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span> Live
+                </span>
+              </div>
+            </div>
+
+            <!-- 5 Floating Cards -->
+            <div class="hidden sm:flex float-a absolute -top-5 -left-4 glass-card px-3.5 py-2 rounded-2xl items-center gap-2 shadow-xl text-white">
+              <div class="w-8 h-8 rounded-xl bg-bright flex items-center justify-center"><i class="fa-solid fa-book-open text-xs"></i></div>
+              <span class="text-xs font-semibold">Teaching Resources</span>
+            </div>
+            <div class="hidden sm:flex float-b absolute top-14 -right-4 glass-card px-3.5 py-2 rounded-2xl items-center gap-2 shadow-xl text-white">
+              <div class="w-8 h-8 rounded-xl bg-emeraldBrand flex items-center justify-center"><i class="fa-solid fa-clipboard-check text-xs"></i></div>
+              <span class="text-xs font-semibold">Lesson Planning</span>
+            </div>
+            <div class="hidden sm:flex float-a absolute bottom-28 -left-6 glass-card px-3.5 py-2 rounded-2xl items-center gap-2 shadow-xl text-white">
+              <div class="w-8 h-8 rounded-xl bg-gold text-navy flex items-center justify-center"><i class="fa-solid fa-chart-line text-xs"></i></div>
+              <span class="text-xs font-semibold">Student Performance</span>
+            </div>
+            <div class="hidden sm:flex float-b absolute bottom-10 -right-5 glass-card px-3.5 py-2 rounded-2xl items-center gap-2 shadow-xl text-white">
+              <div class="w-8 h-8 rounded-xl bg-purple-500 flex items-center justify-center"><i class="fa-solid fa-award text-xs"></i></div>
+              <span class="text-xs font-semibold">Academic Results</span>
+            </div>
+            <div class="hidden sm:flex float-a absolute -bottom-4 left-12 glass-card px-3.5 py-2 rounded-2xl items-center gap-2 shadow-xl text-white">
+              <div class="w-8 h-8 rounded-xl bg-sky-500 flex items-center justify-center"><i class="fa-solid fa-graduation-cap text-xs"></i></div>
+              <span class="text-xs font-semibold">Teacher Development</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats Strip -->
+        <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="glass-card rounded-2xl p-5 text-center">
+            <p class="font-display font-extrabold text-3xl text-gold">16+</p>
+            <p class="text-xs text-slate-200 mt-1">Academic Modules</p>
+          </div>
+          <div class="glass-card rounded-2xl p-5 text-center">
+            <p class="font-display font-extrabold text-3xl text-white">5</p>
+            <p class="text-xs text-slate-200 mt-1">Staff Access Roles</p>
+          </div>
+          <div class="glass-card rounded-2xl p-5 text-center">
+            <p class="font-display font-extrabold text-3xl text-emerald-300">100%</p>
+            <p class="text-xs text-slate-200 mt-1">Responsive &amp; Printable</p>
+          </div>
+          <div class="glass-card rounded-2xl p-5 text-center">
+            <p class="font-display font-extrabold text-3xl text-sky-300">EN / SW</p>
+            <p class="text-xs text-slate-200 mt-1">Bilingual Ready</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-bold uppercase tracking-widest text-bright dark:text-gold">Platform Modules</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy dark:text-white mt-2">Everything Educators Need in One Hub</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl shadow-card border border-slate-100 dark:border-slate-800 hover:-translate-y-1 transition">
+          <div class="w-12 h-12 rounded-2xl bg-royal/10 text-royal dark:text-gold flex items-center justify-center mb-4"><i class="fa-solid fa-table-cells text-xl"></i></div>
+          <h3 class="font-display font-bold text-lg text-navy dark:text-white">Class &amp; Teacher Timetables</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">Full Monday–Saturday grid with vertical RECESS TIME, searchable teacher list, and Super Admin period editing.</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl shadow-card border border-slate-100 dark:border-slate-800 hover:-translate-y-1 transition">
+          <div class="w-12 h-12 rounded-2xl bg-emeraldBrand/10 text-emeraldBrand flex items-center justify-center mb-4"><i class="fa-solid fa-file-signature text-xl"></i></div>
+          <h3 class="font-display font-bold text-lg text-navy dark:text-white">Lesson Plans &amp; Schemes</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">Draft structured lesson plans, duplicate templates, and monitor live syllabus coverage bars.</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl shadow-card border border-slate-100 dark:border-slate-800 hover:-translate-y-1 transition">
+          <div class="w-12 h-12 rounded-2xl bg-gold/15 text-amber-600 dark:text-gold flex items-center justify-center mb-4"><i class="fa-solid fa-chart-column text-xl"></i></div>
+          <h3 class="font-display font-bold text-lg text-navy dark:text-white">Assessments &amp; Results</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">Auto-calculate grades (NECTA A–F or Primary A–F), view Chart.js analytics, and export CSV reports.</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl shadow-card border border-slate-100 dark:border-slate-800 hover:-translate-y-1 transition">
+          <div class="w-12 h-12 rounded-2xl bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center mb-4"><i class="fa-solid fa-users-gear text-xl"></i></div>
+          <h3 class="font-display font-bold text-lg text-navy dark:text-white">Super Admin Teacher CRUD</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">Add, edit, or remove teachers anytime—newly added teachers sync directly into Timetable search and dropdowns.</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl shadow-card border border-slate-100 dark:border-slate-800 hover:-translate-y-1 transition">
+          <div class="w-12 h-12 rounded-2xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center mb-4"><i class="fa-solid fa-palette text-xl"></i></div>
+          <h3 class="font-display font-bold text-lg text-navy dark:text-white">Live Appearance &amp; Branding</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">Customize Royal Blue, Deep Navy, Emerald, and Gold theme colors, school name, and upload custom banner photos.</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl shadow-card border border-slate-100 dark:border-slate-800 hover:-translate-y-1 transition">
+          <div class="w-12 h-12 rounded-2xl bg-urgent/10 text-urgent flex items-center justify-center mb-4"><i class="fa-solid fa-book-open-reader text-xl"></i></div>
+          <h3 class="font-display font-bold text-lg text-navy dark:text-white">Resources &amp; Attendance</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">Cloud-style resource library, daily attendance registers, question bank, and teacher growth tracker.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Instant Role Preview -->
+    <section id="preview" class="py-16 bg-white dark:bg-slate-900 border-y border-slate-200/70 dark:border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+        <div id="about">
+          <span class="text-xs font-bold uppercase tracking-widest text-bright dark:text-gold">Instant Interactive Preview</span>
+          <h2 class="font-display font-extrabold text-3xl text-navy dark:text-white mt-2">Launch Any Staff Role Immediately</h2>
+          <p class="text-slate-600 dark:text-slate-400 mt-4 leading-relaxed">
+            Test the complete portal right now. Sign in as <strong>Super Administrator</strong> to unlock clickable timetable cell editing, custom period times, Manage Teachers CRUD, and live Website Appearance &amp; Branding controls.
+          </p>
+        </div>
+        <div class="bg-bgLight dark:bg-slate-800/60 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-soft">
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <button onclick="quickDemoLogin('Teacher')" class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-bright text-left transition">
+              <p class="text-xs font-bold text-navy dark:text-white">Teacher</p>
+              <p class="text-[10px] text-slate-500 mt-0.5">Classes &amp; Lessons</p>
+            </button>
+            <button onclick="quickDemoLogin('Head of Department')" class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-bright text-left transition">
+              <p class="text-xs font-bold text-navy dark:text-white">HOD</p>
+              <p class="text-[10px] text-slate-500 mt-0.5">Dept &amp; Reviews</p>
+            </button>
+            <button onclick="quickDemoLogin('Academic Coordinator')" class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-bright text-left transition">
+              <p class="text-xs font-bold text-navy dark:text-white">Coordinator</p>
+              <p class="text-[10px] text-slate-500 mt-0.5">Syllabus &amp; Results</p>
+            </button>
+            <button onclick="quickDemoLogin('School Administrator')" class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-bright text-left transition">
+              <p class="text-xs font-bold text-navy dark:text-white">School Admin</p>
+              <p class="text-[10px] text-slate-500 mt-0.5">Staff &amp; Notices</p>
+            </button>
+            <button onclick="quickDemoLogin('Super Administrator')" class="col-span-2 p-3.5 rounded-2xl bg-royal text-white border border-royal hover:bg-navy text-left transition shadow-glow">
+              <p class="text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-crown text-gold"></i> Super Administrator</p>
+              <p class="text-[10px] text-sky-200 mt-0.5">Edit Timetables, Add Teachers &amp; Customize Branding</p>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="mt-auto bg-navy text-slate-300 py-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-crown text-gold"></i>
+          <span class="font-display font-bold text-white">TEACHER ROYAL PALACE</span>
+          <span class="text-slate-400">• Empowering Teachers, Transforming Education.</span>
+        </div>
+        <p class="text-slate-400">Client-side Preview — Data persists in localStorage.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       2. TEACHER PORTAL WORKSPACE
+       ========================================================= -->
+  <div id="portalView" class="hidden min-h-screen flex bg-bgLight dark:bg-slate-950">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-40 hidden lg:hidden no-print"></div>
+
+    <!-- Collapsible Sidebar -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-64 bg-navy text-slate-200 flex flex-col transition-transform duration-300 -translate-x-full lg:translate-x-0 border-r border-white/10 shrink-0 no-print">
+      <div class="h-16 px-4 flex items-center justify-between border-b border-white/10 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-white/10 border border-gold/40 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-crown text-gold text-sm"></i>
+          </div>
+          <div class="leading-tight truncate">
+            <p class="font-display font-bold text-xs text-white truncate">ROYAL PALACE</p>
+            <p class="text-[10px] text-gold truncate" id="sidebarSchoolName">The Palm Academy</p>
+          </div>
+        </div>
+        <button onclick="toggleMobileSidebar(false)" class="lg:hidden p-1.5 rounded-lg hover:bg-white/10">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <nav id="sidebarNav" class="flex-1 overflow-y-auto px-3 py-4 space-y-4 text-[13px]"></nav>
+
+      <div class="p-3 border-t border-white/10 shrink-0">
+        <div class="rounded-xl bg-white/5 border border-gold/25 p-2.5 text-[11px]">
+          <p class="font-bold text-gold"><i class="fa-solid fa-circle-info mr-1"></i> Demo Workspace</p>
+          <p class="text-slate-300 mt-0.5 leading-snug">All edits save automatically in your browser.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 h-16 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 flex items-center justify-between gap-3 no-print">
+        <div class="flex items-center gap-3 flex-1 min-w-0">
+          <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="relative max-w-md w-full hidden sm:block">
+            <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="globalSearchInput" type="text" placeholder="Search teachers, lesson plans, resources..." oninput="handleGlobalSearch(this.value)" class="w-full pl-9 pr-4 py-2 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:border-bright" />
+            <div id="globalSearchResults" class="hidden absolute left-0 right-0 top-full mt-2 bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 p-2 z-50 max-h-64 overflow-y-auto"></div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="toggleLanguage()" class="px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-1">
+            <i class="fa-solid fa-globe text-royal dark:text-gold"></i>
+            <span class="lang-label">EN</span>
+          </button>
+          <button onclick="toggleTheme()" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i class="fa-solid fa-moon dark:hidden text-navy text-sm"></i>
+            <i class="fa-solid fa-sun hidden dark:block text-gold text-sm"></i>
+          </button>
+          <button onclick="navigateTo('profile')" class="flex items-center gap-2 pl-2 pr-3 py-1 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <div id="topAvatar" class="w-8 h-8 rounded-lg bg-royal text-white font-display font-bold text-xs flex items-center justify-center">EB</div>
+            <div class="hidden md:block text-left leading-tight">
+              <p id="topUserName" class="text-xs font-bold text-navy dark:text-white">Elena Brooks</p>
+              <p id="topUserRole" class="text-[10px] text-bright dark:text-gold font-semibold">Teacher</p>
+            </div>
+          </button>
+        </div>
+      </header>
+
+      <main id="moduleContainer" class="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto"></main>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       3. MODALS
+       ========================================================= -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy/70 backdrop-blur-sm p-4 no-print">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 relative">
+      <button onclick="closeModal('authModal')" class="absolute top-5 right-5 p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500"><i class="fa-solid fa-xmark text-lg"></i></button>
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-11 h-11 rounded-2xl bg-royal text-gold flex items-center justify-center"><i class="fa-solid fa-crown text-lg"></i></div>
+        <div>
+          <h3 class="font-display font-bold text-xl text-navy dark:text-white">Teacher Portal Login</h3>
+          <p class="text-xs text-slate-500">Secure role-based staff access</p>
+        </div>
+      </div>
+
+      <form onsubmit="handleLoginSubmit(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold mb-1 text-slate-600 dark:text-slate-300">Teacher ID or Email</label>
+          <input id="loginEmail" type="text" required value="admin@palmacademy.edu" class="w-full px-4 py-2.5 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-bright" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1 text-slate-600 dark:text-slate-300">Password</label>
+          <input id="loginPass" type="password" required value="demo1234" class="w-full px-4 py-2.5 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-bright" />
+        </div>
+        <div class="flex items-center justify-between text-xs">
+          <label class="flex items-center gap-2 cursor-pointer text-slate-600 dark:text-slate-400">
+            <input type="checkbox" checked class="rounded border-slate-300 text-royal" /> Remember Me
+          </label>
+          <button type="button" onclick="showToast('Password reset email sent (demo).', 'info')" class="text-bright hover:underline font-medium">Forgot Password?</button>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-royal hover:bg-navy text-white font-bold text-sm shadow-glow transition">Sign In to Portal</button>
+      </form>
+
+      <div class="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2.5 text-center">Quick Demo Role Login</p>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="quickDemoLogin('Teacher')" class="py-2 px-3 rounded-xl bg-bgLight dark:bg-slate-800 hover:bg-royal hover:text-white text-xs font-semibold transition">Teacher</button>
+          <button onclick="quickDemoLogin('Head of Department')" class="py-2 px-3 rounded-xl bg-bgLight dark:bg-slate-800 hover:bg-royal hover:text-white text-xs font-semibold transition">Head of Dept</button>
+          <button onclick="quickDemoLogin('Academic Coordinator')" class="py-2 px-3 rounded-xl bg-bgLight dark:bg-slate-800 hover:bg-royal hover:text-white text-xs font-semibold transition">Coordinator</button>
+          <button onclick="quickDemoLogin('School Administrator')" class="py-2 px-3 rounded-xl bg-bgLight dark:bg-slate-800 hover:bg-royal hover:text-white text-xs font-semibold transition">School Admin</button>
+          <button onclick="quickDemoLogin('Super Administrator')" class="col-span-2 py-2.5 px-3 rounded-xl bg-gold/25 text-navy dark:text-gold hover:bg-gold hover:text-navy text-xs font-bold transition"><i class="fa-solid fa-crown mr-1"></i> Super Administrator</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="genericModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy/70 backdrop-blur-sm p-4 no-print">
+    <div id="genericModalBox" class="bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between shrink-0">
+        <h3 id="genericModalTitle" class="font-display font-bold text-lg text-navy dark:text-white">Modal</h3>
+        <button onclick="closeModal('genericModal')" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <div id="genericModalBody" class="p-6 overflow-y-auto flex-1"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       4. APPLICATION SCRIPT (Zero Syntax Errors, Safe try/catch)
+       ========================================================= -->
+  <script>
+    const STORAGE_KEY = 'trp_state_v2';
+
+    const defaultState = {
+      theme: 'light',
+      lang: 'en',
+      schoolName: 'The Palm Academy',
+      tagline: 'Empowering Teachers, Transforming Education.',
+      bannerUrl: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1000&q=80',
+      bannerImages: [
+        'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1200&q=80'
+      ],
+      stopPictureTransition: false,
+      heroBgTheme: 'gold',
+      phoneColor: '#081B45',
+      glassStyle: 'default',
+      themeColors: {
+        royal: '#123B8B',
+        navy: '#081B45',
+        emerald: '#10B981',
+        gold: '#F4B740'
+      },
+      academicYear: '2026',
+      gradingScale: 'secondary_necta',
+      currentUser: null,
+      activeModule: 'dashboard',
+      classes: ['KG1', 'KG2', 'STD 1', 'STD 2', 'STD 3', 'STD 4', 'STD V', 'STD 6', 'STD 7', 'FORM I', 'FORM II', 'FORM III', 'FORM IV'],
+      subjects: ['Mathematics', 'English', 'Physics', 'Chemistry', 'Biology', 'Geography', 'History', 'Civics', 'Kiswahili', 'Reading', 'Writing'],
+      streams: ['NONE', 'EAST', 'WEST', 'SOUTH', 'NORTH'],
+      periodHeaders: [
+        { key: '1', label: '1', time: '8:00 - 9:00', isRecess: false },
+        { key: '2', label: '2', time: '9:00 - 10:00', isRecess: false },
+        { key: '3', label: '3', time: '10:00 - 11:00', isRecess: false },
+        { key: '4', label: '4', time: '11:00 - 12:00', isRecess: false },
+        { key: 'recess', label: 'RECESS TIME', time: '12:00 - 13:00', isRecess: true },
+        { key: '6', label: '6', time: '13:00 - 14:00', isRecess: false },
+        { key: '7', label: '7', time: '14:00 - 15:00', isRecess: false },
+        { key: '8', label: '8', time: '15:00 - 16:00', isRecess: false }
+      ],
+      classTimetable: [
+        { classLevel: 'Form I', day: 'MONDAY', period: '1', subject: 'Mathematics', teacher: 'Elena Brooks', room: 'Room 101' },
+        { classLevel: 'Form I', day: 'MONDAY', period: '2', subject: 'English', teacher: 'Claire Bennett', room: 'Room 101' },
+        { classLevel: 'Form I', day: 'MONDAY', period: '3', subject: 'Physics', teacher: 'Elena Brooks', room: 'Lab 1' },
+        { classLevel: 'Form I', day: 'MONDAY', period: '6', subject: 'Chemistry', teacher: 'Amira Hassan', room: 'Lab 2' },
+        { classLevel: 'Form I', day: 'TUESDAY', period: '1', subject: 'Mathematics', teacher: 'Daniel Okafor', room: 'Room 101' },
+        { classLevel: 'Form I', day: 'TUESDAY', period: '4', subject: 'Biology', teacher: 'Amira Hassan', room: 'Lab 1' },
+        { classLevel: 'Form I', day: 'WEDNESDAY', period: '2', subject: 'English', teacher: 'Claire Bennett', room: 'Room 101' },
+        { classLevel: 'Form I', day: 'WEDNESDAY', period: '7', subject: 'Mathematics', teacher: 'Elena Brooks', room: 'Room 101' },
+        { classLevel: 'Form I', day: 'THURSDAY', period: '1', subject: 'Physics', teacher: 'Elena Brooks', room: 'Lab 1' },
+        { classLevel: 'Form I', day: 'THURSDAY', period: '3', subject: 'Geography', teacher: 'Daniel Okafor', room: 'Room 104' },
+        { classLevel: 'Form I', day: 'FRIDAY', period: '2', subject: 'Mathematics', teacher: 'Elena Brooks', room: 'Room 101' },
+        { classLevel: 'Form I', day: 'FRIDAY', period: '6', subject: 'English', teacher: 'Claire Bennett', room: 'Room 101' },
+        { classLevel: 'Form I', day: 'SATURDAY', period: '1', subject: 'Remedial Math', teacher: 'Daniel Okafor', room: 'Room 101' },
+        { classLevel: 'Form II', day: 'MONDAY', period: '2', subject: 'Mathematics', teacher: 'Daniel Okafor', room: 'Room 102' },
+        { classLevel: 'Form II', day: 'TUESDAY', period: '3', subject: 'Physics', teacher: 'Elena Brooks', room: 'Lab 1' },
+        { classLevel: 'Form II', day: 'WEDNESDAY', period: '1', subject: 'English', teacher: 'Claire Bennett', room: 'Room 102' },
+        { classLevel: 'Form III', day: 'THURSDAY', period: '2', subject: 'Chemistry', teacher: 'Amira Hassan', room: 'Lab 2' },
+        { classLevel: 'Form IV', day: 'FRIDAY', period: '1', subject: 'English', teacher: 'Claire Bennett', room: 'Room 204' }
+      ],
+      teachersList: [
+        { id: 'T-01', name: 'Elena Brooks', email: 'elena.brooks@palmacademy.edu', dept: 'Mathematics & Physics', role: 'Teacher', classes: 'Form I, Form II, Form III' },
+        { id: 'T-02', name: 'Daniel Okafor', email: 'daniel.okafor@palmacademy.edu', dept: 'Mathematics & Geography', role: 'Head of Department', classes: 'Form I, Form II, Form IV' },
+        { id: 'T-03', name: 'Claire Bennett', email: 'claire.bennett@palmacademy.edu', dept: 'English Literature', role: 'Academic Coordinator', classes: 'Form I, Form II, Form IV' },
+        { id: 'T-04', name: 'Amira Hassan', email: 'amira.hassan@palmacademy.edu', dept: 'Chemistry & Biology', role: 'Teacher', classes: 'Form I, Form III, Form IV' }
+      ],
+      resources: [
+        { id: 1, title: 'Form I Mathematics Syllabus', category: 'Syllabuses', subject: 'Mathematics', classLevel: 'Form I', format: 'PDF' },
+        { id: 2, title: 'Physics Lab Safety Guide', category: 'Laboratory Guides', subject: 'Physics', classLevel: 'Form II', format: 'PDF' },
+        { id: 3, title: 'English Grammar Worksheets', category: 'Worksheets', subject: 'English', classLevel: 'Form I', format: 'DOCX' }
+      ],
+      lessonPlans: [
+        { id: 1, subject: 'Mathematics', classLevel: 'Form I', date: '2026-12-17', topic: 'Linear Equations', objectives: 'Solve one-step equations accurately.', status: 'Completed' },
+        { id: 2, subject: 'Physics', classLevel: 'Form II', date: '2026-12-18', topic: 'Force & Motion', objectives: 'Verify Newton’s second law in lab.', status: 'Draft' }
+      ],
+      schemes: [
+        { id: 1, week: 1, subject: 'Mathematics', classLevel: 'Form I', competence: 'Simplify algebraic expressions', completed: true },
+        { id: 2, week: 2, subject: 'Mathematics', classLevel: 'Form I', competence: 'Solve linear equations', completed: true },
+        { id: 3, week: 3, subject: 'Mathematics', classLevel: 'Form I', competence: 'Angles & parallel lines', completed: false }
+      ],
+      students: [
+        { id: 'STD-101', name: 'Amina Juma (Demo)', classLevel: 'Form I', scores: [78, 84, 88], attendance: 96 },
+        { id: 'STD-102', name: 'Brian Mwangi (Demo)', classLevel: 'Form I', scores: [62, 58, 54], attendance: 84 },
+        { id: 'STD-103', name: 'Faraja Mollel (Demo)', classLevel: 'Form I', scores: [91, 93, 95], attendance: 98 },
+        { id: 'STD-104', name: 'Kevin Nyerere (Demo)', classLevel: 'Form I', scores: [48, 55, 64], attendance: 90 }
+      ],
+      attendance: { '2026-12-17': { 'STD-101': 'Present', 'STD-102': 'Late', 'STD-103': 'Present', 'STD-104': 'Present' } },
+      assessments: [
+        { id: 1, studentName: 'Amina Juma (Demo)', subject: 'Mathematics', type: 'Midterm', marks: 84, max: 100 },
+        { id: 2, studentName: 'Brian Mwangi (Demo)', subject: 'Mathematics', type: 'Midterm', marks: 54, max: 100 },
+        { id: 3, studentName: 'Faraja Mollel (Demo)', subject: 'Mathematics', type: 'Midterm', marks: 95, max: 100 },
+        { id: 4, studentName: 'Kevin Nyerere (Demo)', subject: 'Mathematics', type: 'Midterm', marks: 64, max: 100 }
+      ],
+      resultsStatus: 'Draft',
+      questions: [
+        { id: 1, subject: 'Mathematics', type: 'Structured', text: 'Solve for x: 3(x - 2) = 15.' },
+        { id: 2, subject: 'Physics', type: 'MCQ', text: 'SI unit of force is: (A) Joule (B) Newton (C) Watt' }
+      ],
+      assignments: [
+        { id: 1, title: 'Linear Equations Worksheet #4', classLevel: 'Form I', due: '2026-12-20', submitted: 22, total: 28 }
+      ],
+      announcements: [
+        { id: 1, title: 'Term 2 Exam Schedule Released', body: 'All HODs please finalize question papers by Friday.', date: '2026-12-16' },
+        { id: 2, title: 'Digital Teaching Workshop', body: 'Saturday at 09:00 AM in Hall B.', date: '2026-12-15' }
+      ],
+      collabPosts: [
+        { id: 1, author: 'Daniel Okafor', dept: 'Mathematics', title: 'Group Activity for Linear Equations', body: 'Pairing students with real-world market price problems increased engagement across STD V - EAST.', likes: 6, comments: ['Great idea! Trying this tomorrow. — Elena'] },
+        { id: 2, author: 'Claire Bennett', dept: 'English Literature', title: 'Reading Fluency Warm-Up (5 min)', body: 'Start every morning period with partner read-alouds using short story excerpts.', likes: 4, comments: [] }
+      ],
+      aiHistory: [
+        { id: 1, type: 'Lesson Objectives', topic: 'Photosynthesis', output: 'By the end of the lesson, learners should be able to: (1) Define photosynthesis, (2) List raw materials required, and (3) Explain the role of chlorophyll.' }
+      ]
+    };
+
+    const i18n = {
+      en: {
+        nav_features: 'Features', nav_preview: 'Preview', nav_about: 'About', btn_login: 'Login',
+        hero_badge: 'For Teachers, Coordinators, HODs & Administrators',
+        hero_title_1: 'Empowering Teachers.', hero_title_2: 'Transforming Education.',
+        hero_subtitle: 'Your Complete Digital Workspace for Smarter Teaching, Academic Excellence, and Professional Growth.',
+        btn_access_portal: 'Access Teacher Portal', btn_explore: 'Explore Features',
+        welcome_back: 'Welcome Back, Teacher!'
+      },
+      sw: {
+        nav_features: 'Vipengele', nav_preview: 'Hakiki', nav_about: 'Kuhusu', btn_login: 'Ingia',
+        hero_badge: 'Kwa Walimu, Waratibu, Wakuu wa Idara na Utawala',
+        hero_title_1: 'Kuwawezesha Walimu.', hero_title_2: 'Kuboresha Elimu.',
+        hero_subtitle: 'Eneo Lako Kamili la Kidijitali kwa Ufundishaji Bora, Ubora wa Kitaaluma, na Maendeleo ya Kitaalamu.',
+        btn_access_portal: 'Fungua Tovuti ya Walimu', btn_explore: 'Chunguza Vipengele',
+        welcome_back: 'Karibu Tena, Mwalimu!'
+      }
+    };
+
+    function cloneObj(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return Object.assign(cloneObj(defaultState), parsed);
+        }
+      } catch (e) {
+        console.warn('localStorage load failed:', e);
+      }
+      return cloneObj(defaultState);
+    }
+
+    let state = loadState();
+    let activeCharts = [];
+    let timetableView = 'class';
+    let selectedClassForTT = 'FORM I';
+    let selectedStreamForTT = 'EAST';
+    let selectedTeacherForTT = state.teachersList[0] ? state.teachersList[0].name : 'Elena Brooks';
+    let teacherTTSearch = '';
+    let adminTab = 'teachers';
+    let selectedAttendanceDate = '2026-12-17';
+    let assessClassFilter = 'FORM I';
+    let assessSubjectFilter = 'Mathematics';
+    let assessTypeFilter = 'Midterm';
+    const heroSlides = [
+      {
+        heading: 'GREAT TEACHERS INSPIRE <span class="text-[#F0CB75]">GREAT FUTURES.</span>',
+        subheading: 'Inspiring minds, shaping tomorrow.',
+        caption: 'Inspiring Minds in the Classroom',
+        img: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1200&q=80'
+      },
+      {
+        heading: 'EMPOWERING TEACHERS. <span class="text-[#F0CB75]">ELEVATING EDUCATION.</span>',
+        subheading: 'Excellence begins with empowered educators.',
+        caption: 'Professional Teacher Collaboration',
+        img: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80'
+      },
+      {
+        heading: 'INSPIRE MINDS. <span class="text-[#F0CB75]">TRANSFORM LEARNING.</span>',
+        subheading: 'Every lesson creates new possibilities.',
+        caption: 'Modern Innovative Teaching',
+        img: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80'
+      },
+      {
+        heading: 'GREAT TEACHERS <span class="text-[#F0CB75]">NEVER STOP GROWING.</span>',
+        subheading: 'Learn, innovate, inspire, and lead.',
+        caption: 'Workshops & Professional Training',
+        img: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200&q=80'
+      },
+      {
+        heading: 'TEACHING TODAY. <span class="text-[#F0CB75]">TRANSFORMING TOMORROW.</span>',
+        subheading: 'Building brighter futures through education.',
+        caption: 'Supporting Student Achievement',
+        img: 'https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=1200&q=80'
+      }
+    ];
+    let currentHeroSlide = 0;
+    let heroIntervalMs = 5000;
+    let heroTimer = null;
+    let heroPaused = false;
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function initHeroSlider() {
+      const bgWrap = document.getElementById('heroSlidesBg');
+      const dotsWrap = document.getElementById('heroDots');
+      if (!bgWrap || !dotsWrap) return;
+
+      const imgs = (state.bannerImages && state.bannerImages.length === 7)
+        ? state.bannerImages
+        : heroSlides.map(s => s.img);
+
+      bgWrap.innerHTML = imgs.map((url, i) => `
+        <img src="${url}" alt="Slide ${i + 1}" class="hero-slide-bg ${i === 0 ? 'active' : ''}" onerror="this.src='https://placehold.co/1200x700/12383D/F0CB75?text=Teacher+Royal+Palace'" />
+      `).join('');
+
+      dotsWrap.innerHTML = heroSlides.map((_, i) => `
+        <button onclick="goToHeroSlide(${i})" aria-label="Go to slide ${i + 1}" class="hero-dot h-2 rounded-full transition-all duration-300 ${i === 0 ? 'w-6 bg-[#D4A84F]' : 'w-2 bg-white/40 hover:bg-white/70'}"></button>
+      `).join('');
+
+      renderHeroSlide(0);
+      if (!prefersReducedMotion) startHeroAuto();
+    }
+
+    function renderHeroSlide(idx) {
+      currentHeroSlide = (idx + heroSlides.length) % heroSlides.length;
+      const slide = heroSlides[currentHeroSlide];
+      const textWrap = document.getElementById('heroSlideText');
+      const heading = document.getElementById('heroSlideHeading');
+      const sub = document.getElementById('heroSlideSubheading');
+      const cap = document.getElementById('heroCardCaption');
+      const cardImg = document.getElementById('heroBannerImg');
+
+      const imgs = (state.bannerImages && state.bannerImages.length === 7)
+        ? state.bannerImages
+        : heroSlides.map(s => s.img);
+      const activeImgIdx = state.stopPictureTransition ? 0 : (currentHeroSlide % imgs.length);
+
+      if (heading) heading.innerHTML = slide.heading;
+      if (sub) sub.textContent = slide.subheading;
+      if (cap) cap.textContent = slide.caption;
+      if (cardImg) cardImg.src = imgs[activeImgIdx] || slide.img;
+
+      if (textWrap && !prefersReducedMotion) {
+        textWrap.classList.remove('hero-text-animate');
+        void textWrap.offsetWidth;
+        textWrap.classList.add('hero-text-animate');
+      }
+
+      document.querySelectorAll('.hero-slide-bg').forEach((el, i) => {
+        el.classList.toggle('active', i === activeImgIdx);
+      });
+      document.querySelectorAll('.hero-dot').forEach((el, i) => {
+        el.className = `hero-dot h-2 rounded-full transition-all duration-300 ${i === currentHeroSlide ? 'w-6 bg-[#D4A84F]' : 'w-2 bg-white/40 hover:bg-white/70'}`;
+      });
+    }
+
+    function startHeroAuto() {
+      stopHeroAuto();
+      if (prefersReducedMotion || heroPaused) return;
+      heroTimer = setInterval(() => renderHeroSlide(currentHeroSlide + 1), heroIntervalMs);
+    }
+    function stopHeroAuto() {
+      if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
+    }
+    function pauseHeroAuto() { heroPaused = true; stopHeroAuto(); }
+    function resumeHeroAuto() { heroPaused = false; startHeroAuto(); }
+
+    function nextHeroSlide() {
+      renderHeroSlide(currentHeroSlide + 1);
+      startHeroAuto();
+    }
+    function prevHeroSlide() {
+      renderHeroSlide(currentHeroSlide - 1);
+      startHeroAuto();
+    }
+    function goToHeroSlide(i) {
+      renderHeroSlide(i);
+      startHeroAuto();
+    }
+    function setHeroInterval(ms) {
+      heroIntervalMs = ms;
+      const b5 = document.getElementById('interval5Btn');
+      const b10 = document.getElementById('interval10Btn');
+      if (b5 && b10) {
+        b5.className = `px-2.5 py-1 rounded-full transition ${ms === 5000 ? 'bg-[#D4A84F] text-[#0B0B0C]' : 'text-slate-300 hover:text-white'}`;
+        b10.className = `px-2.5 py-1 rounded-full transition ${ms === 10000 ? 'bg-[#D4A84F] text-[#0B0B0C]' : 'text-slate-300 hover:text-white'}`;
+      }
+      startHeroAuto();
+      showToast(`Banner transition set to ${ms / 1000} seconds.`, 'info');
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('localStorage save failed:', e);
+      }
+    }
+
+    function destroyCharts() {
+      activeCharts.forEach(c => {
+        try { c.destroy(); } catch (e) {}
+      });
+      activeCharts = [];
+    }
+
+    /* ---------- Theme, Branding & Language ---------- */
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', state.theme === 'dark');
+    }
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveState();
+      if (state.currentUser) renderModule(state.activeModule);
+    }
+
+    function applyBranding() {
+      const c = state.themeColors || defaultState.themeColors;
+      document.documentElement.style.setProperty('--royal-blue', c.royal);
+      document.documentElement.style.setProperty('--deep-navy', c.navy);
+      document.documentElement.style.setProperty('--emerald-brand', c.emerald || '#10B981');
+      document.documentElement.style.setProperty('--gold', c.gold);
+      const heroSection = document.getElementById('top');
+      const heroSlidesBg = document.getElementById('heroSlidesBg');
+      if (heroSection) {
+        const bgMap = {
+          blue: c.navy || '#081B45',
+          gold: '#0B0B0C',
+          emerald: '#064E3B',
+          burgundy: '#4C0519',
+          purple: '#2E1065',
+          slate: '#0F172A'
+        };
+        heroSection.style.backgroundColor = bgMap[state.heroBgTheme] || '#0B0B0C';
+      }
+      // If "Stop Picture Transition" is enabled, hide background photos so the hero is a plain solid color
+      if (heroSlidesBg) {
+        heroSlidesBg.style.display = state.stopPictureTransition ? 'none' : '';
+      }
+
+      // Apply Phone / Mobile Browser Theme Color & Mobile Header accent
+      const pColor = state.phoneColor || '#081B45';
+      let metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (!metaTheme) {
+        metaTheme = document.createElement('meta');
+        metaTheme.name = 'theme-color';
+        document.head.appendChild(metaTheme);
+      }
+      metaTheme.content = pColor;
+      document.documentElement.style.setProperty('--phone-color', pColor);
+      const landingHeader = document.querySelector('#landingView header');
+      if (landingHeader && window.innerWidth < 768) {
+        landingHeader.style.borderBottomColor = pColor;
+      }
+
+      // Apply Glassmorphism Style Preset
+      const glassClasses = ['glass-frosted', 'glass-crystal', 'glass-solid', 'glass-gold'];
+      document.body.classList.remove(...glassClasses);
+      if (state.glassStyle && state.glassStyle !== 'default') {
+        document.body.classList.add(`glass-${state.glassStyle}`);
+      }
+
+      const heroImg = document.getElementById('heroBannerImg');
+      if (heroImg && state.bannerUrl) heroImg.src = state.bannerUrl;
+      document.querySelectorAll('.landing-school-name').forEach(el => el.textContent = state.schoolName);
+      const sb = document.getElementById('sidebarSchoolName');
+      if (sb) sb.textContent = state.schoolName;
+    }
+
+    function applyLanguage() {
+      document.querySelectorAll('.lang-label').forEach(el => el.textContent = state.lang.toUpperCase());
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[state.lang] && i18n[state.lang][key]) el.textContent = i18n[state.lang][key];
+      });
+    }
+    function toggleLanguage() {
+      state.lang = state.lang === 'en' ? 'sw' : 'en';
+      applyLanguage();
+      saveState();
+      if (state.currentUser) renderModule(state.activeModule);
+      showToast(state.lang === 'sw' ? 'Lugha: Kiswahili' : 'Language: English', 'info');
+    }
+
+    /* ---------- Toasts & Modals ---------- */
+    function showToast(msg, type = 'success') {
+      const box = document.getElementById('toast-container');
+      const cls = type === 'success' ? 'bg-emeraldBrand text-white' : type === 'error' ? 'bg-urgent text-white' : 'bg-navy text-white border border-gold/40';
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl text-xs font-semibold flex items-center gap-2 ${cls}`;
+      el.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check' : 'fa-circle-info'}"></i><span>${msg}</span>`;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+    function openAuthModal() { openModal('authModal'); }
+    function openGenericModal(title, html) {
+      document.getElementById('genericModalTitle').textContent = title;
+      document.getElementById('genericModalBody').innerHTML = html;
+      openModal('genericModal');
+    }
+
+    /* ---------- Auth & Roles ---------- */
+    function isSuperAdmin() {
+      return state.currentUser && state.currentUser.role === 'Super Administrator';
+    }
+    function canAccessAdmin() {
+      return state.currentUser && ['Super Administrator', 'School Administrator', 'Academic Coordinator', 'Head of Department'].includes(state.currentUser.role);
+    }
+
+    function quickDemoLogin(role) {
+      const profiles = {
+        'Teacher': { name: 'Elena Brooks', email: 'elena.brooks@palmacademy.edu', role: 'Teacher', initials: 'EB' },
+        'Head of Department': { name: 'Daniel Okafor', email: 'daniel.okafor@palmacademy.edu', role: 'Head of Department', initials: 'DO' },
+        'Academic Coordinator': { name: 'Claire Bennett', email: 'claire.bennett@palmacademy.edu', role: 'Academic Coordinator', initials: 'CB' },
+        'School Administrator': { name: 'Samuel Mwai', email: 'school.admin@palmacademy.edu', role: 'School Administrator', initials: 'SM' },
+        'Super Administrator': { name: 'Dr. Grace Mrema', email: 'admin@palmacademy.edu', role: 'Super Administrator', initials: 'GM' }
+      };
+      state.currentUser = profiles[role] || profiles['Teacher'];
+      state.activeModule = 'dashboard';
+      closeModal('authModal');
+      saveState();
+      enterPortal();
+      showToast(`Signed in as ${state.currentUser.role}`);
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const isAdmin = email.toLowerCase().includes('admin');
+      quickDemoLogin(isAdmin ? 'Super Administrator' : 'Teacher');
+    }
+
+    function logout() {
+      state.currentUser = null;
+      saveState();
+      destroyCharts();
+      document.getElementById('portalView').classList.add('hidden');
+      document.getElementById('landingView').classList.remove('hidden');
+      showToast('Signed out.', 'info');
+    }
+
+    function enterPortal() {
+      document.getElementById('landingView').classList.add('hidden');
+      document.getElementById('portalView').classList.remove('hidden');
+      document.getElementById('topUserName').textContent = state.currentUser.name;
+      document.getElementById('topUserRole').textContent = state.currentUser.role;
+      document.getElementById('topAvatar').textContent = state.currentUser.initials;
+      document.getElementById('sidebarSchoolName').textContent = state.schoolName;
+      renderSidebar();
+      renderModule(state.activeModule);
+    }
+
+    function toggleMobileSidebar(open) {
+      const sb = document.getElementById('sidebar');
+      const bd = document.getElementById('sidebarBackdrop');
+      if (open) {
+        sb.classList.remove('-translate-x-full');
+        bd.classList.remove('hidden');
+      } else {
+        sb.classList.add('-translate-x-full');
+        bd.classList.add('hidden');
+      }
+    }
+
+    /* ---------- Sidebar Navigation ---------- */
+    function renderSidebar() {
+      const groups = [
+        { title: '', items: [{ id: 'dashboard', label: 'Dashboard', icon: 'fa-gauge-high' }] },
+        { title: 'Academic Management', items: [
+          { id: 'resources', label: 'Teaching Resources', icon: 'fa-book-open' },
+          { id: 'lesson-plans', label: 'Lesson Plans', icon: 'fa-file-signature' },
+          { id: 'schemes', label: 'Schemes of Work', icon: 'fa-list-check' },
+          { id: 'timetable', label: 'Timetable', icon: 'fa-table-cells' }
+        ]},
+        { title: 'Student Management', items: [
+          { id: 'attendance', label: 'Classes & Attendance', icon: 'fa-users' },
+          { id: 'assessments', label: 'Assessment Records', icon: 'fa-clipboard-list' },
+          { id: 'results', label: 'Examination Results', icon: 'fa-award' },
+          { id: 'progress', label: 'Student Progress', icon: 'fa-chart-line' }
+        ]},
+        { title: 'Tools & Growth', items: [
+          { id: 'questions', label: 'Question Bank & Tasks', icon: 'fa-circle-question' },
+          { id: 'ai-assistant', label: 'AI Teaching Assistant', icon: 'fa-wand-magic-sparkles' },
+          { id: 'collaboration', label: 'Teacher Collaboration', icon: 'fa-people-group' },
+          { id: 'development', label: 'Teacher Development', icon: 'fa-graduation-cap' },
+          { id: 'calendar', label: 'Calendar & Notices', icon: 'fa-calendar-days' },
+          { id: 'reports', label: 'Reports & Analytics', icon: 'fa-chart-pie' }
+        ]}
+      ];
+
+      if (canAccessAdmin()) {
+        groups.push({
+          title: 'Administration',
+          items: [{ id: 'admin', label: 'Super Admin Panel', icon: 'fa-shield-halved' }]
+        });
+      }
+
+      groups.push({
+        title: 'Account',
+        items: [
+          { id: 'profile', label: 'My Profile', icon: 'fa-user' },
+          { id: 'logout', label: 'Logout', icon: 'fa-right-from-bracket' }
+        ]
+      });
+
+      document.getElementById('sidebarNav').innerHTML = groups.map(g => `
+        <div>
+          ${g.title ? `<p class="px-3 mb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-400">${g.title}</p>` : ''}
+          <div class="space-y-0.5">
+            ${g.items.map(it => `
+              <button onclick="${it.id === 'logout' ? 'logout()' : `navigateTo('${it.id}')`}" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium transition text-left ${
+                state.activeModule === it.id ? 'bg-bright text-white shadow-sm' : 'text-slate-300 hover:bg-white/10 hover:text-white'
+              }">
+                <i class="fa-solid ${it.icon} w-4 text-center ${state.activeModule === it.id ? 'text-gold' : ''}"></i>
+                <span class="truncate">${it.label}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function navigateTo(modId) {
+      state.activeModule = modId;
+      saveState();
+      toggleMobileSidebar(false);
+      renderSidebar();
+      renderModule(modId);
+      const res = document.getElementById('globalSearchResults');
+      if (res) res.classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleGlobalSearch(q) {
+      const box = document.getElementById('globalSearchResults');
+      const val = q.trim().toLowerCase();
+      if (!val) { box.classList.add('hidden'); return; }
+      const hits = [];
+      state.teachersList.filter(t => t.name.toLowerCase().includes(val) || t.dept.toLowerCase().includes(val))
+        .forEach(t => hits.push({ label: t.name, sub: 'Teacher Timetable • ' + t.dept, action: `timetableView='teacher'; selectedTeacherForTT='${t.name}'; navigateTo('timetable');` }));
+      state.lessonPlans.filter(l => l.topic.toLowerCase().includes(val))
+        .forEach(l => hits.push({ label: l.topic, sub: 'Lesson Plan • ' + l.classLevel, action: `navigateTo('lesson-plans');` }));
+      state.resources.filter(r => r.title.toLowerCase().includes(val))
+        .forEach(r => hits.push({ label: r.title, sub: 'Resource • ' + r.category, action: `navigateTo('resources');` }));
+
+      box.innerHTML = hits.length
+        ? hits.slice(0, 6).map(h => `<button onclick="${h.action}" class="w-full text-left px-3 py-2 rounded-xl hover:bg-bgLight dark:hover:bg-slate-800 block"><p class="text-xs font-bold text-navy dark:text-white">${h.label}</p><p class="text-[10px] text-slate-500">${h.sub}</p></button>`).join('')
+        : `<p class="text-xs text-slate-400 p-2 text-center">No matches found</p>`;
+      box.classList.remove('hidden');
+    }
+
+    function calculateGrade(pct) {
+      if (state.gradingScale === 'primary_af') {
+        if (pct >= 81) return 'A';
+        if (pct >= 61) return 'B';
+        if (pct >= 41) return 'C';
+        if (pct >= 21) return 'D';
+        return 'F';
+      }
+      if (pct >= 75) return 'A';
+      if (pct >= 65) return 'B';
+      if (pct >= 45) return 'C';
+      if (pct >= 30) return 'D';
+      return 'F';
+    }
+
+    /* ---------- Module Router ---------- */
+    function renderModule(modId) {
+      destroyCharts();
+      const map = {
+        dashboard: viewDashboard,
+        resources: viewResources,
+        'lesson-plans': viewLessonPlans,
+        schemes: viewSchemes,
+        timetable: viewTimetable,
+        attendance: viewAttendance,
+        assessments: viewAssessments,
+        results: viewResults,
+        progress: viewProgress,
+        questions: viewQuestions,
+        'ai-assistant': viewAIAssistant,
+        collaboration: viewCollaboration,
+        development: viewDevelopment,
+        calendar: viewCalendar,
+        reports: viewReports,
+        admin: viewAdmin,
+        profile: viewProfile
+      };
+      const fn = map[modId] || viewDashboard;
+      document.getElementById('moduleContainer').innerHTML = fn();
+
+      if (modId === 'dashboard') initDashboardCharts();
+      if (modId === 'assessments') initAssessmentChart();
+      if (modId === 'results') initResultsChart();
+      if (modId === 'reports') initReportsChart();
+    }
+
+    /* ---------- 1. DASHBOARD ---------- */
+    function viewDashboard() {
+      const welcome = i18n[state.lang].welcome_back;
+      const donePlans = state.lessonPlans.filter(l => l.status === 'Completed').length;
+      const kpis = [
+        { label: 'Total Classes', val: state.classes.length, icon: 'fa-users', color: 'text-royal bg-blue-100 dark:bg-blue-900/40 dark:text-blue-300' },
+        { label: 'Total Students', val: '120', icon: 'fa-user-graduate', color: 'text-bright bg-sky-100 dark:bg-sky-900/40 dark:text-sky-300' },
+        { label: "Today's Lessons", val: '4', icon: 'fa-calendar-day', color: 'text-purple-600 bg-purple-100 dark:bg-purple-900/40 dark:text-purple-300' },
+        { label: 'Plans Completed', val: donePlans + '/' + state.lessonPlans.length, icon: 'fa-circle-check', color: 'text-emeraldBrand bg-emerald-100 dark:bg-emerald-900/40 dark:text-emerald-300' },
+        { label: 'Pending Assessments', val: '3', icon: 'fa-clipboard-list', color: 'text-amber-600 bg-amber-100 dark:bg-amber-900/40 dark:text-gold' },
+        { label: 'Resources Available', val: state.resources.length, icon: 'fa-book-open', color: 'text-royal bg-indigo-100 dark:bg-indigo-900/40 dark:text-indigo-300' }
+      ];
+
+      return `
+        <div class="space-y-6">
+          <div class="hero-gradient relative rounded-3xl overflow-hidden p-6 sm:p-8 text-white shadow-soft">
+            <img src="${state.bannerUrl}" onerror="this.style.display='none'" alt="Banner" class="absolute inset-0 w-full h-full object-cover opacity-15 pointer-events-none" />
+            <div class="relative flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-widest text-gold">${state.schoolName} • Academic Year ${state.academicYear}</p>
+                <h1 class="font-display font-extrabold text-2xl sm:text-3xl mt-1">${welcome}</h1>
+                <p class="text-slate-200 text-sm mt-1">${state.currentUser.name} • <span class="text-gold font-semibold">${state.currentUser.role}</span></p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="navigateTo('timetable')" class="px-4 py-2.5 rounded-xl bg-gold text-navy font-bold text-xs hover:bg-amber-400 transition"><i class="fa-solid fa-table-cells mr-1.5"></i>Open Timetable</button>
+                ${isSuperAdmin() ? `<button onclick="navigateTo('admin')" class="px-4 py-2.5 rounded-xl glass-card text-white font-semibold text-xs hover:bg-white/20 transition"><i class="fa-solid fa-crown text-gold mr-1.5"></i>Admin Controls</button>` : ''}
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-3 gap-4">
+            ${kpis.map(k => `
+              <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-card flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-2xl ${k.color} flex items-center justify-center shrink-0"><i class="fa-solid ${k.icon} text-lg"></i></div>
+                <div class="min-w-0">
+                  <p class="text-[11px] font-medium text-slate-500 truncate">${k.label}</p>
+                  <p class="font-display font-bold text-xl text-navy dark:text-white">${k.val}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-card flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1">Quick Actions:</span>
+            <button onclick="navigateTo('lesson-plans')" class="px-3.5 py-2 rounded-xl bg-bgLight dark:bg-slate-800 hover:bg-royal hover:text-white text-xs font-semibold transition">+ Lesson Plan</button>
+            <button onclick="navigateTo('resources')" class="px-3.5 py-2 rounded-xl bg-bgLight dark:bg-slate-800 hover:bg-royal hover:text-white text-xs font-semibold transition">+ Resource</button>
+            <button onclick="navigateTo('assessments')" class="px-3.5 py-2 rounded-xl bg-bgLight dark:bg-slate-800 hover:bg-royal hover:text-white text-xs font-semibold transition">+ Record Marks</button>
+            <button onclick="navigateTo('timetable')" class="px-3.5 py-2 rounded-xl bg-bgLight dark:bg-slate-800 hover:bg-royal hover:text-white text-xs font-semibold transition">View Timetable</button>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-card">
+              <h3 class="font-display font-bold text-base text-navy dark:text-white mb-4">Class Assessment Performance</h3>
+              <div class="h-60"><canvas id="dashBarChart"></canvas></div>
+            </div>
+            <div class="lg:col-span-5 bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-card">
+              <h3 class="font-display font-bold text-base text-navy dark:text-white mb-4">Today's Schedule (Form I)</h3>
+              <div class="space-y-2.5">
+                ${state.classTimetable.filter(t => t.classLevel === 'Form I' && t.day === 'MONDAY').map(t => `
+                  <div class="p-3 rounded-2xl bg-bgLight dark:bg-slate-800 flex items-center justify-between text-xs border-l-4 border-royal">
+                    <div>
+                      <p class="font-bold text-navy dark:text-white">${t.subject}</p>
+                      <p class="text-slate-500">${t.teacher} • ${t.room || 'Room 101'}</p>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full bg-royal/10 text-royal dark:text-gold font-bold">Period ${t.period}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function initDashboardCharts() {
+      try {
+        const ctx = document.getElementById('dashBarChart');
+        if (!ctx || typeof Chart === 'undefined') return;
+        const textCol = state.theme === 'dark' ? '#cbd5e1' : '#475569';
+        activeCharts.push(new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: state.assessments.map(a => a.studentName.split(' ')[0]),
+            datasets: [{ label: 'Marks %', data: state.assessments.map(a => a.marks), backgroundColor: '#2563EB', borderRadius: 8 }]
+          },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, max: 100, ticks: { color: textCol } }, x: { ticks: { color: textCol } } } }
+        }));
+      } catch (e) { console.warn('Chart error:', e); }
+    }
+
+    /* ---------- 2. TIMETABLE MODULE (EXACT REFERENCE GRID + TEACHER SEARCH + SUPER ADMIN EDIT) ---------- */
+    function getSubjectColorClass(subj) {
+      const s = (subj || '').toLowerCase();
+      if (s.includes('math')) return 'bg-blue-100 text-royal dark:bg-blue-900/40 dark:text-blue-200 border-l-4 border-l-royal';
+      if (s.includes('phys')) return 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200 border-l-4 border-l-emeraldBrand';
+      if (s.includes('eng')) return 'bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-gold border-l-4 border-l-gold';
+      if (s.includes('chem') || s.includes('bio')) return 'bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200 border-l-4 border-l-purple-500';
+      return 'bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-200 border-l-4 border-l-bright';
+    }
+
+    function viewTimetable() {
+      const days = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
+      const superAdmin = isSuperAdmin();
+      const filteredTeachers = state.teachersList.filter(t =>
+        !teacherTTSearch.trim() ||
+        t.name.toLowerCase().includes(teacherTTSearch.toLowerCase()) ||
+        (t.dept && t.dept.toLowerCase().includes(teacherTTSearch.toLowerCase()))
+      );
+      const fullClassLabel = (selectedStreamForTT && selectedStreamForTT !== 'NONE')
+        ? `${selectedClassForTT} - ${selectedStreamForTT}`
+        : `${selectedClassForTT}`;
+      const gridTitle = timetableView === 'class'
+        ? `TIMETABLE FOR ${fullClassLabel.toUpperCase()}`
+        : `TIMETABLE FOR ${selectedTeacherForTT.toUpperCase()}`;
+
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 no-print">
+            <div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h1 class="font-display font-extrabold text-2xl text-navy dark:text-white">School Timetable</h1>
+                ${superAdmin
+                  ? `<span class="px-2.5 py-1 rounded-full bg-emeraldBrand/15 text-emeraldBrand text-[11px] font-bold"><i class="fa-solid fa-pen-to-square mr-1"></i>Super Admin Edit Mode</span>`
+                  : `<span class="px-2.5 py-1 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-semibold">View Only</span>`
+                }
+              </div>
+              <p class="text-sm text-slate-500 mt-1">View class &amp; teacher timetables showing subjects and teacher names.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="timetableView='class'; renderModule('timetable')" class="px-4 py-2 rounded-xl text-xs font-bold transition ${timetableView === 'class' ? 'bg-royal text-white shadow-glow' : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700'}">Class Timetable</button>
+              <button onclick="timetableView='teacher'; renderModule('timetable')" class="px-4 py-2 rounded-xl text-xs font-bold transition ${timetableView === 'teacher' ? 'bg-royal text-white shadow-glow' : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700'}">Teacher Timetable</button>
+              ${superAdmin ? `<button onclick="openEditPeriodTimesModal()" class="px-4 py-2 rounded-xl bg-gold text-navy text-xs font-bold hover:bg-amber-400 transition"><i class="fa-solid fa-clock mr-1"></i>Edit Period Times</button>` : ''}
+              <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-emeraldBrand text-white text-xs font-bold hover:opacity-90 transition"><i class="fa-solid fa-print mr-1"></i>Print / Export</button>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-card flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between no-print">
+            ${timetableView === 'class' ? `
+              <div class="flex flex-wrap items-center gap-3">
+                <label class="text-xs font-bold uppercase tracking-wider text-slate-500">Class:</label>
+                <select onchange="selectedClassForTT=this.value; renderModule('timetable')" class="px-4 py-2 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold text-navy dark:text-white">
+                  ${state.classes.map(cls => `<option value="${cls}" ${cls === selectedClassForTT ? 'selected' : ''}>${cls}</option>`).join('')}
+                </select>
+                <label class="text-xs font-bold uppercase tracking-wider text-slate-500 ml-1">Stream:</label>
+                <select onchange="selectedStreamForTT=this.value; renderModule('timetable')" class="px-4 py-2 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold text-navy dark:text-white">
+                  ${(state.streams || ['NONE', 'EAST', 'WEST', 'SOUTH', 'NORTH']).map(st => `<option value="${st}" ${st === selectedStreamForTT ? 'selected' : ''}>${st === 'NONE' ? 'None (No Stream)' : st}</option>`).join('')}
+                </select>
+              </div>
+            ` : `
+              <div class="flex-1 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+                <div class="relative flex-1 max-w-md">
+                  <i class="fa-solid fa-magnifying-glass text-xs text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                  <input type="text" value="${teacherTTSearch}" oninput="teacherTTSearch=this.value; renderModule('timetable')" placeholder="Search teacher name or subject..." class="w-full pl-9 pr-4 py-2 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-bright" />
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${filteredTeachers.map(t => `
+                    <button onclick="selectedTeacherForTT='${t.name.replace(/'/g, "\\'")}'; renderModule('timetable')" class="px-3 py-1.5 rounded-full text-xs font-bold transition ${selectedTeacherForTT === t.name ? 'bg-royal text-white' : 'bg-bgLight dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-royal/10'}">${t.name}</button>
+                  `).join('') || '<span class="text-xs text-slate-400">No matching teachers</span>'}
+                </div>
+              </div>
+            `}
+            ${superAdmin ? `<p class="text-[11px] font-semibold text-bright dark:text-gold shrink-0"><i class="fa-solid fa-hand-pointer mr-1"></i>Click any cell to edit</p>` : ''}
+          </div>
+
+          <div class="tt-print-area bg-white dark:bg-slate-900 p-5 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-card overflow-x-auto">
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-center tracking-wide text-black dark:text-white mb-6 uppercase">${gridTitle}</h2>
+            <table class="tt-grid w-full border-collapse text-center min-w-[820px]">
+              <thead>
+                <tr class="bg-slate-50 dark:bg-slate-800 text-navy dark:text-white">
+                  <th class="py-3 px-2 text-xs font-extrabold uppercase w-28">DAY / HOUR</th>
+                  ${state.periodHeaders.map(ph => ph.isRecess
+                    ? `<th class="py-2 px-1 text-[10px] font-bold w-16">${ph.time}</th>`
+                    : `<th class="py-2 px-2"><div class="text-sm font-extrabold">${ph.label}</div><div class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">${ph.time}</div></th>`
+                  ).join('')}
+                </tr>
+              </thead>
+              <tbody>
+                ${days.map((day, dIdx) => `
+                  <tr>
+                    <td class="py-4 px-2 text-xs font-extrabold uppercase bg-slate-50 dark:bg-slate-800/70 text-navy dark:text-white">${day}</td>
+                    ${state.periodHeaders.map(ph => {
+                      if (ph.isRecess) {
+                        if (dIdx === 0) {
+                          return `<td rowspan="6" class="bg-slate-100 dark:bg-slate-800/90 text-navy dark:text-gold align-middle py-4"><div class="recess-vertical mx-auto text-sm sm:text-base">${ph.label}</div></td>`;
+                        }
+                        return '';
+                      }
+                      const entry = timetableView === 'class'
+                        ? state.classTimetable.find(e => (e.classLevel.toUpperCase() === fullClassLabel.toUpperCase() || (e.classLevel.toUpperCase() === selectedClassForTT.toUpperCase() && (selectedStreamForTT === 'NONE' || selectedStreamForTT === 'EAST'))) && e.day === day && e.period === ph.key)
+                        : state.classTimetable.find(e => e.teacher === selectedTeacherForTT && e.day === day && e.period === ph.key);
+
+                      const clickAttr = superAdmin ? `onclick="openEditTimetableCellModal('${day}','${ph.key}','${entry ? entry.classLevel : fullClassLabel}')"` : '';
+                      const hoverCls = superAdmin ? 'cursor-pointer hover:ring-2 hover:ring-inset hover:ring-bright transition' : '';
+
+                      if (entry) {
+                        return `
+                          <td ${clickAttr} class="p-2 align-top text-left ${hoverCls} ${getSubjectColorClass(entry.subject)}">
+                            <div class="font-bold text-xs leading-tight">${entry.subject}</div>
+                            <div class="text-[11px] font-medium mt-1 opacity-90">${timetableView === 'class' ? entry.teacher : entry.classLevel}</div>
+                            ${entry.room ? `<div class="text-[10px] opacity-75 mt-0.5">${entry.room}</div>` : ''}
+                          </td>
+                        `;
+                      }
+                      return `<td ${clickAttr} class="p-2 text-[10px] text-slate-300 dark:text-slate-600 ${hoverCls}">${superAdmin ? '+ Assign' : '—'}</td>`;
+                    }).join('')}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function openEditTimetableCellModal(day, periodKey, classLevel) {
+      if (!isSuperAdmin()) return;
+      const entry = state.classTimetable.find(e => e.classLevel === classLevel && e.day === day && e.period === periodKey);
+      const classStreamOptions = [];
+      state.classes.forEach(c => (state.streams || ['NONE', 'EAST', 'WEST', 'SOUTH', 'NORTH']).forEach(s => classStreamOptions.push(s === 'NONE' ? c : `${c} - ${s}`)));
+      openGenericModal(`Edit Period — ${day} (Period ${periodKey})`, `
+        <form onsubmit="saveTimetableCell(event,'${day}','${periodKey}')" class="space-y-3.5 text-sm">
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">Class &amp; Stream</label>
+              <select name="classLevel" class="w-full px-3.5 py-2.5 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                ${classStreamOptions.map(cs => `<option value="${cs}" ${cs.toUpperCase() === (classLevel || '').toUpperCase() ? 'selected' : ''}>${cs}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Teacher</label>
+              <select name="teacher" class="w-full px-3.5 py-2.5 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                ${state.teachersList.map(t => `<option value="${t.name}" ${(entry && entry.teacher === t.name) ? 'selected' : ''}>${t.name}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">Subject</label>
+              <input name="subject" required value="${entry ? entry.subject : ''}" placeholder="e.g., Mathematics" class="w-full px-3.5 py-2.5 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Room</label>
+              <input name="room" value="${entry ? (entry.room || '') : ''}" placeholder="e.g., Room 101" class="w-full px-3.5 py-2.5 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-2">
+            ${entry ? `<button type="button" onclick="clearTimetableCell('${day}','${periodKey}','${classLevel}')" class="px-4 py-2 rounded-xl bg-urgent/10 text-urgent text-xs font-bold">Clear Period</button>` : '<span></span>'}
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-royal text-white text-xs font-bold">Save Period</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveTimetableCell(e, day, periodKey) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const cls = fd.get('classLevel');
+      const obj = { classLevel: cls, day, period: periodKey, subject: fd.get('subject'), teacher: fd.get('teacher'), room: fd.get('room') };
+      const idx = state.classTimetable.findIndex(x => x.classLevel === cls && x.day === day && x.period === periodKey);
+      if (idx >= 0) state.classTimetable[idx] = obj;
+      else state.classTimetable.push(obj);
+      saveState(); closeModal('genericModal'); renderModule('timetable');
+      showToast('Timetable period saved!');
+    }
+
+    function clearTimetableCell(day, periodKey, classLevel) {
+      state.classTimetable = state.classTimetable.filter(x => !(x.classLevel === classLevel && x.day === day && x.period === periodKey));
+      saveState(); closeModal('genericModal'); renderModule('timetable');
+      showToast('Period cleared.', 'info');
+    }
+
+    function openEditPeriodTimesModal() {
+      if (!isSuperAdmin()) return;
+      openGenericModal('Edit Period Times & Recess', `
+        <form onsubmit="savePeriodTimes(event)" class="space-y-3 text-xs">
+          ${state.periodHeaders.map((ph, idx) => `
+            <div class="grid grid-cols-3 gap-2 items-center">
+              <span class="font-bold text-slate-500">${ph.isRecess ? 'Recess' : 'Period ' + ph.label}</span>
+              <input name="label_${idx}" value="${ph.label}" class="px-3 py-2 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold" />
+              <input name="time_${idx}" value="${ph.time}" class="px-3 py-2 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+            </div>
+          `).join('')}
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-royal text-white font-bold text-sm mt-2">Save Period Times</button>
+        </form>
+      `);
+    }
+
+    function savePeriodTimes(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.periodHeaders.forEach((ph, idx) => {
+        ph.label = fd.get(`label_${idx}`);
+        ph.time = fd.get(`time_${idx}`);
+      });
+      saveState(); closeModal('genericModal'); renderModule('timetable');
+      showToast('Period times updated!');
+    }
+
+    /* ---------- 3. SUPER ADMIN PANEL (Teachers CRUD + Branding) ---------- */
+    function viewAdmin() {
+      if (!canAccessAdmin()) {
+        return `<div class="p-8 bg-white dark:bg-slate-900 rounded-3xl text-center font-bold text-urgent">Access Restricted to Administrators.</div>`;
+      }
+      const superAdmin = isSuperAdmin();
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h1 class="font-display font-extrabold text-2xl text-navy dark:text-white">Super Admin Panel</h1>
+              <p class="text-sm text-slate-500">Manage teachers, live website colors, school branding, and banner photo.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="adminTab='teachers'; renderModule('admin')" class="px-4 py-2 rounded-xl text-xs font-bold ${adminTab === 'teachers' ? 'bg-royal text-white' : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700'}">Manage Teachers</button>
+              <button onclick="adminTab='branding'; renderModule('admin')" class="px-4 py-2 rounded-xl text-xs font-bold ${adminTab === 'branding' ? 'bg-royal text-white' : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700'}">Appearance &amp; Branding</button>
+            </div>
+          </div>
+
+          ${adminTab === 'teachers' ? `
+            <div class="grid lg:grid-cols-12 gap-6">
+              <div class="lg:col-span-5 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-card">
+                <h3 class="font-display font-bold text-base mb-4">Add New Teacher</h3>
+                <form onsubmit="handleAddTeacher(event)" class="space-y-3 text-xs sm:text-sm">
+                  <input name="name" required placeholder="Full Name" class="w-full px-3.5 py-2.5 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+                  <div class="grid sm:grid-cols-2 gap-3">
+                    <input name="id" required placeholder="Teacher ID (e.g. T-05)" class="px-3.5 py-2.5 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+                    <input name="email" type="email" required placeholder="Email Address" class="px-3.5 py-2.5 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+                  </div>
+                  <div class="grid sm:grid-cols-2 gap-3">
+                    <input name="dept" required placeholder="Subject / Dept" class="px-3.5 py-2.5 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+                    <select name="role" class="px-3.5 py-2.5 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                      <option>Teacher</option><option>Head of Department</option><option>Academic Coordinator</option><option>School Administrator</option>
+                    </select>
+                  </div>
+                  <input name="classes" placeholder="Assigned Classes (e.g. Form I, Form II)" class="w-full px-3.5 py-2.5 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+                  <button type="submit" class="w-full py-3 rounded-xl bg-royal text-white font-bold text-xs shadow-glow">+ Add Teacher to System</button>
+                </form>
+              </div>
+              <div class="lg:col-span-7 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-card overflow-x-auto">
+                <h3 class="font-display font-bold text-base mb-4">Registered Teachers (${state.teachersList.length})</h3>
+                <table class="w-full text-left text-xs min-w-[480px]">
+                  <thead class="bg-bgLight dark:bg-slate-800 text-slate-500 uppercase">
+                    <tr><th class="p-3">ID</th><th class="p-3">Name &amp; Subject</th><th class="p-3">Role</th><th class="p-3 text-right">Actions</th></tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                    ${state.teachersList.map(t => `
+                      <tr>
+                        <td class="p-3 font-mono">${t.id}</td>
+                        <td class="p-3"><p class="font-bold text-navy dark:text-white">${t.name}</p><p class="text-slate-500">${t.dept} • ${t.classes || '—'}</p></td>
+                        <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-royal/10 text-royal dark:text-gold font-bold">${t.role}</span></td>
+                        <td class="p-3 text-right space-x-1">
+                          ${superAdmin ? `<button onclick="openEditTeacherModal('${t.id}')" class="p-1.5 rounded-lg text-bright hover:bg-bright/10" title="Edit"><i class="fa-solid fa-pen"></i></button>` : ''}
+                          ${superAdmin ? `<button onclick="deleteTeacher('${t.id}')" class="p-1.5 rounded-lg text-urgent hover:bg-urgent/10" title="Delete"><i class="fa-solid fa-trash"></i></button>` : ''}
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ` : `
+            <div class="grid lg:grid-cols-2 gap-6">
+              <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-card space-y-5">
+                <h3 class="font-display font-bold text-base">Hero Background Color (6 Choices)</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  <button onclick="setHeroBgTheme('blue')" class="p-3 rounded-2xl border-2 text-left transition ${state.heroBgTheme === 'blue' ? 'border-royal bg-royal/10' : 'border-slate-200 dark:border-slate-700 hover:border-royal'}">
+                    <div class="w-full h-8 rounded-xl bg-gradient-to-r from-[#081B45] to-[#123B8B] mb-2"></div>
+                    <p class="font-bold text-xs text-navy dark:text-white">Royal Blue</p>
+                  </button>
+                  <button onclick="setHeroBgTheme('gold')" class="p-3 rounded-2xl border-2 text-left transition ${(state.heroBgTheme || 'gold') === 'gold' ? 'border-gold bg-gold/10' : 'border-slate-200 dark:border-slate-700 hover:border-gold'}">
+                    <div class="w-full h-8 rounded-xl bg-gradient-to-r from-[#0B0B0C] to-[#D4A84F] mb-2"></div>
+                    <p class="font-bold text-xs text-navy dark:text-white">Gold &amp; Obsidian</p>
+                  </button>
+                  <button onclick="setHeroBgTheme('emerald')" class="p-3 rounded-2xl border-2 text-left transition ${state.heroBgTheme === 'emerald' ? 'border-emeraldBrand bg-emeraldBrand/10' : 'border-slate-200 dark:border-slate-700 hover:border-emeraldBrand'}">
+                    <div class="w-full h-8 rounded-xl bg-gradient-to-r from-[#064E3B] to-[#10B981] mb-2"></div>
+                    <p class="font-bold text-xs text-navy dark:text-white">Emerald Teal</p>
+                  </button>
+                  <button onclick="setHeroBgTheme('burgundy')" class="p-3 rounded-2xl border-2 text-left transition ${state.heroBgTheme === 'burgundy' ? 'border-rose-700 bg-rose-700/10' : 'border-slate-200 dark:border-slate-700 hover:border-rose-700'}">
+                    <div class="w-full h-8 rounded-xl bg-gradient-to-r from-[#4C0519] to-[#BE123C] mb-2"></div>
+                    <p class="font-bold text-xs text-navy dark:text-white">Burgundy</p>
+                  </button>
+                  <button onclick="setHeroBgTheme('purple')" class="p-3 rounded-2xl border-2 text-left transition ${state.heroBgTheme === 'purple' ? 'border-purple-600 bg-purple-600/10' : 'border-slate-200 dark:border-slate-700 hover:border-purple-600'}">
+                    <div class="w-full h-8 rounded-xl bg-gradient-to-r from-[#2E1065] to-[#7C3AED] mb-2"></div>
+                    <p class="font-bold text-xs text-navy dark:text-white">Royal Purple</p>
+                  </button>
+                  <button onclick="setHeroBgTheme('slate')" class="p-3 rounded-2xl border-2 text-left transition ${state.heroBgTheme === 'slate' ? 'border-slate-600 bg-slate-600/10' : 'border-slate-200 dark:border-slate-700 hover:border-slate-600'}">
+                    <div class="w-full h-8 rounded-xl bg-gradient-to-r from-[#0F172A] to-[#475569] mb-2"></div>
+                    <p class="font-bold text-xs text-navy dark:text-white">Midnight Slate</p>
+                  </button>
+                </div>
+
+                <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+                  <label class="flex items-center justify-between gap-4 cursor-pointer p-3.5 rounded-2xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                    <div>
+                      <p class="font-bold text-sm text-navy dark:text-white">Stop Picture Transition (Plain Background)</p>
+                      <p class="text-[11px] text-slate-500">Hides rotating background photos and uses your <strong>plain solid color</strong> while text rotates every 5s.</p>
+                    </div>
+                    <input type="checkbox" ${state.stopPictureTransition ? 'checked' : ''} onchange="toggleStopPictureTransition(this.checked)" class="w-5 h-5 rounded accent-royal cursor-pointer" />
+                  </label>
+                </div>
+
+                <!-- Phone / Mobile Color Picker -->
+                <div class="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-display font-bold text-sm text-navy dark:text-white"><i class="fa-solid fa-mobile-screen-button text-bright mr-1.5"></i>Phone / Mobile Theme Color</h4>
+                    <span class="text-[11px] font-mono text-slate-500">${state.phoneColor || '#081B45'}</span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    ${['#081B45', '#123B8B', '#0B0B0C', '#064E3B', '#4C0519', '#2E1065', '#D4A84F'].map(col => `
+                      <button type="button" onclick="setPhoneColor('${col}')" class="w-8 h-8 rounded-full border-2 transition ${state.phoneColor === col ? 'border-white ring-2 ring-bright scale-110' : 'border-slate-300 dark:border-slate-600'}" style="background:${col}" title="${col}"></button>
+                    `).join('')}
+                    <input type="color" value="${state.phoneColor || '#081B45'}" onchange="setPhoneColor(this.value)" class="w-9 h-8 rounded-lg cursor-pointer border border-slate-300" title="Custom Phone Color" />
+                  </div>
+                </div>
+
+                <!-- Glassmorphism Style Presets -->
+                <div class="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
+                  <h4 class="font-display font-bold text-sm text-navy dark:text-white"><i class="fa-solid fa-layer-group text-gold mr-1.5"></i>Glassmorphism Style</h4>
+                  <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                    ${[
+                      { id: 'default', label: 'Default Glass' },
+                      { id: 'frosted', label: 'Frosted Heavy' },
+                      { id: 'crystal', label: 'Crystal Clear' },
+                      { id: 'solid', label: 'Solid Matte' },
+                      { id: 'gold', label: 'Golden Tint' }
+                    ].map(gs => `
+                      <button type="button" onclick="setGlassStyle('${gs.id}')" class="px-3 py-2 rounded-xl border text-xs font-bold transition ${(state.glassStyle || 'default') === gs.id ? 'bg-royal text-white border-royal shadow-sm' : 'bg-bgLight dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-navy dark:text-white hover:border-royal'}">
+                        ${gs.label}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <div class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-3 text-sm">
+                  <label class="block text-xs font-bold">School Name</label>
+                  <input value="${state.schoolName}" onchange="state.schoolName=this.value; applyBranding(); saveState(); showToast('School name updated!')" class="w-full px-3.5 py-2.5 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+                  <label class="block text-xs font-bold">Tagline</label>
+                  <input value="${state.tagline}" onchange="state.tagline=this.value; saveState(); showToast('Tagline updated!')" class="w-full px-3.5 py-2.5 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+                </div>
+              </div>
+
+              <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-card space-y-4">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-display font-bold text-base">7 Rotating Banner Photos (5s)</h3>
+                  <span class="px-2.5 py-1 rounded-full bg-gold/20 text-navy dark:text-gold text-[10px] font-bold">Auto: 5 Seconds</span>
+                </div>
+                <div class="space-y-3 max-h-[460px] overflow-y-auto pr-1">
+                  ${(state.bannerImages || defaultState.bannerImages).map((url, idx) => `
+                    <div class="p-3 rounded-2xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center gap-3">
+                      <img src="${url}" onerror="this.src='https://placehold.co/120x80/081B45/F4B740?text=Img+${idx + 1}'" class="w-16 h-12 rounded-xl object-cover shrink-0 border border-slate-300 dark:border-slate-600" />
+                      <div class="flex-1 min-w-0 space-y-1.5">
+                        <div class="flex items-center justify-between text-[11px] font-bold">
+                          <span class="text-navy dark:text-white">Banner Photo #${idx + 1}</span>
+                          <label class="text-bright hover:underline cursor-pointer">
+                            Upload <input type="file" accept="image/*" class="hidden" onchange="handleBannerSlotUpload(event, ${idx})" />
+                          </label>
+                        </div>
+                        <input value="${url}" onchange="setBannerSlotUrl(${idx}, this.value)" placeholder="Paste image URL..." class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px]" />
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function handleAddTeacher(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.teachersList.push({
+        id: fd.get('id'), name: fd.get('name'), email: fd.get('email'),
+        dept: fd.get('dept'), role: fd.get('role'), classes: fd.get('classes')
+      });
+      saveState(); renderModule('admin');
+      showToast('Teacher added! Now available in Timetable.');
+    }
+
+    function openEditTeacherModal(id) {
+      const t = state.teachersList.find(x => x.id === id);
+      if (!t) return;
+      openGenericModal('Edit Teacher', `
+        <form onsubmit="saveEditTeacher(event,'${t.id}')" class="space-y-3 text-sm">
+          <input name="name" required value="${t.name}" class="w-full px-3.5 py-2.5 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+          <input name="email" type="email" required value="${t.email}" class="w-full px-3.5 py-2.5 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+          <input name="dept" required value="${t.dept}" class="w-full px-3.5 py-2.5 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+          <input name="classes" value="${t.classes || ''}" class="w-full px-3.5 py-2.5 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+          <select name="role" class="w-full px-3.5 py-2.5 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <option ${t.role === 'Teacher' ? 'selected' : ''}>Teacher</option>
+            <option ${t.role === 'Head of Department' ? 'selected' : ''}>Head of Department</option>
+            <option ${t.role === 'Academic Coordinator' ? 'selected' : ''}>Academic Coordinator</option>
+            <option ${t.role === 'School Administrator' ? 'selected' : ''}>School Administrator</option>
+          </select>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-royal text-white font-bold">Save Changes</button>
+        </form>
+      `);
+    }
+
+    function saveEditTeacher(e, id) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const t = state.teachersList.find(x => x.id === id);
+      if (t) {
+        t.name = fd.get('name');
+        t.email = fd.get('email');
+        t.dept = fd.get('dept');
+        t.classes = fd.get('classes');
+        t.role = fd.get('role');
+      }
+      saveState(); closeModal('genericModal'); renderModule('admin');
+      showToast('Teacher updated!');
+    }
+
+    function deleteTeacher(id) {
+      state.teachersList = state.teachersList.filter(t => t.id !== id);
+      saveState(); renderModule('admin');
+      showToast('Teacher removed.', 'info');
+    }
+
+    function updateBrandColor(key, val) {
+      state.themeColors[key] = val;
+      applyBranding();
+      saveState();
+    }
+    function setHeroBgTheme(mode) {
+      state.heroBgTheme = mode;
+      applyBranding();
+      saveState();
+      renderModule('admin');
+      const labels = {
+        blue: 'Royal Blue',
+        gold: 'Gold & Obsidian',
+        emerald: 'Emerald Teal',
+        burgundy: 'Burgundy',
+        purple: 'Royal Purple',
+        slate: 'Midnight Slate'
+      };
+      showToast(`Hero background switched to ${labels[mode] || mode}!`);
+    }
+    function toggleStopPictureTransition(checked) {
+      state.stopPictureTransition = checked;
+      saveState();
+      applyBranding();
+      renderHeroSlide(currentHeroSlide);
+      showToast(checked ? 'Plain solid background enabled (text transition only).' : 'Rotating picture + text transition enabled.');
+    }
+    function setPhoneColor(color) {
+      state.phoneColor = color;
+      applyBranding();
+      saveState();
+      renderModule('admin');
+      showToast(`Phone theme color set to ${color}`);
+    }
+    function setGlassStyle(style) {
+      state.glassStyle = style;
+      applyBranding();
+      saveState();
+      renderModule('admin');
+      showToast(`Glassmorphism style set to ${style}`);
+    }
+    function setBannerSlotUrl(idx, url) {
+      if (!state.bannerImages) state.bannerImages = defaultState.bannerImages.slice();
+      state.bannerImages[idx] = url.trim();
+      saveState();
+      initHeroSlider();
+      renderModule('admin');
+      showToast(`Banner Photo #${idx + 1} updated!`);
+    }
+    function handleBannerSlotUpload(e, idx) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => setBannerSlotUrl(idx, reader.result);
+      reader.readAsDataURL(file);
+    }
+    function setBannerUrl(url) {
+      if (!url || !url.trim()) return;
+      state.bannerUrl = url.trim();
+      applyBranding();
+      saveState();
+      renderModule('admin');
+      showToast('Banner photo updated!');
+    }
+    function handleBannerUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => setBannerUrl(reader.result);
+      reader.readAsDataURL(file);
+    }
+
+    /* ---------- 4. REMAINING ACADEMIC MODULES ---------- */
+    let resourceSearchMode = 'all'; // 'all' | 'past_papers' | 'textbooks' | 'curriculum' | 'school'
+    let resourceSearchQuery = '';
+    let resourceSearchLoading = false;
+    let resourceSearchResults = [];
+    let resourceSourceStatus = {};
+
+    const VERIFIED_EXTERNAL_INDEX = [
+      // Maktaba by TETEA
+      {
+        id: 'tetea-std14',
+        title: 'Standard 1–4 Past Papers & Resources',
+        subject: 'All Primary Subjects',
+        classLevel: 'STD 1–4',
+        year: '2015–2025',
+        type: 'Past Papers',
+        source: 'Maktaba by TETEA',
+        sourceKey: 'tetea',
+        availability: 'View at Source',
+        url: 'https://maktaba.tetea.org/resources/standard-1-4/',
+        previewUrl: 'https://maktaba.tetea.org/resources/standard-1-4/',
+        downloadUrl: null,
+        solutionsUrl: 'https://maktaba.tetea.org/resources/'
+      },
+      {
+        id: 'tetea-std57',
+        title: 'Standard 5–7 (PSLE) Past Papers & Solutions',
+        subject: 'Mathematics, Science, English, Kiswahili, Social Studies',
+        classLevel: 'STD 5–7',
+        year: '2010–2025',
+        type: 'Past Papers',
+        source: 'Maktaba by TETEA',
+        sourceKey: 'tetea',
+        availability: 'PDF / View at Source',
+        url: 'https://maktaba.tetea.org/resources/standard-5-7/',
+        previewUrl: 'https://maktaba.tetea.org/resources/standard-5-7/',
+        downloadUrl: null,
+        solutionsUrl: 'https://maktaba.tetea.org/resources/standard-5-7/'
+      },
+      {
+        id: 'tetea-f12',
+        title: 'Form 1–2 (FTNA) Past Papers & Marking Guides',
+        subject: 'Mathematics, Physics, Chemistry, Biology, English, Geography, History, Civics',
+        classLevel: 'Form I–II',
+        year: '2010–2025',
+        type: 'Past Papers',
+        source: 'Maktaba by TETEA',
+        sourceKey: 'tetea',
+        availability: 'PDF / View at Source',
+        url: 'https://maktaba.tetea.org/resources/form-1-2/',
+        previewUrl: 'https://maktaba.tetea.org/resources/form-1-2/',
+        downloadUrl: null,
+        solutionsUrl: 'https://maktaba.tetea.org/resources/form-1-2/'
+      },
+      {
+        id: 'tetea-f34',
+        title: 'Form 3–4 (CSEE) Past Papers & Solutions',
+        subject: 'Mathematics, Physics, Chemistry, Biology, English, Kiswahili, Commerce, Book Keeping',
+        classLevel: 'Form III–IV',
+        year: '2000–2025',
+        type: 'Past Papers',
+        source: 'Maktaba by TETEA',
+        sourceKey: 'tetea',
+        availability: 'PDF / View at Source',
+        url: 'https://maktaba.tetea.org/resources/form-3-4/',
+        previewUrl: 'https://maktaba.tetea.org/resources/form-3-4/',
+        downloadUrl: null,
+        solutionsUrl: 'https://maktaba.tetea.org/resources/form-3-4/'
+      },
+      {
+        id: 'tetea-f56',
+        title: 'Form 5–6 (ACSEE) Past Papers & Solutions',
+        subject: 'Advanced Mathematics, Physics, Chemistry, Biology, Economics, General Studies',
+        classLevel: 'Form V–VI',
+        year: '2000–2025',
+        type: 'Past Papers',
+        source: 'Maktaba by TETEA',
+        sourceKey: 'tetea',
+        availability: 'PDF / View at Source',
+        url: 'https://maktaba.tetea.org/resources/form-5-6/',
+        previewUrl: 'https://maktaba.tetea.org/resources/form-5-6/',
+        downloadUrl: null,
+        solutionsUrl: 'https://maktaba.tetea.org/resources/form-5-6/'
+      },
+      {
+        id: 'tetea-gatce',
+        title: 'GATCE Teacher Certification Past Papers',
+        subject: 'Pedagogy, Curriculum, Educational Psychology, Teaching Methods',
+        classLevel: 'Teacher Certification',
+        year: '2010–2025',
+        type: 'Past Papers',
+        source: 'Maktaba by TETEA',
+        sourceKey: 'tetea',
+        availability: 'View at Source',
+        url: 'https://maktaba.tetea.org/resources/gatce/',
+        previewUrl: 'https://maktaba.tetea.org/resources/gatce/',
+        downloadUrl: null,
+        solutionsUrl: null
+      },
+      // TIE
+      {
+        id: 'tie-ol',
+        title: 'TIE Online Library — Official Tanzanian Textbooks',
+        subject: 'All Subjects (Primary, Secondary, Teacher Education)',
+        classLevel: 'KG–Form VI',
+        year: '2024–2026',
+        type: 'Textbook',
+        source: 'Tanzania Institute of Education (TIE)',
+        sourceKey: 'tie',
+        availability: 'View at Source',
+        url: 'https://ol.tie.go.tz/',
+        previewUrl: 'https://ol.tie.go.tz/',
+        downloadUrl: null,
+        solutionsUrl: null
+      },
+      {
+        id: 'tie-pub',
+        title: 'TIE Curriculum Documents, Syllabuses & Publications',
+        subject: 'Curriculum Frameworks, Syllabuses, Teachers Guides',
+        classLevel: 'Pre-Primary–Secondary',
+        year: '2023–2026',
+        type: 'Curriculum',
+        source: 'Tanzania Institute of Education (TIE)',
+        sourceKey: 'tie',
+        availability: 'View at Source',
+        url: 'https://tie.go.tz/index.php/publications?page=1',
+        previewUrl: 'https://tie.go.tz/index.php/publications?page=1',
+        downloadUrl: null,
+        solutionsUrl: null
+      },
+      {
+        id: 'tie-main',
+        title: 'TIE Official Portal & Educational Guides',
+        subject: 'Education Standards & Teacher Resources',
+        classLevel: 'All Levels',
+        year: '2026',
+        type: 'Curriculum',
+        source: 'Tanzania Institute of Education (TIE)',
+        sourceKey: 'tie',
+        availability: 'View at Source',
+        url: 'https://www.tie.go.tz/',
+        previewUrl: 'https://www.tie.go.tz/',
+        downloadUrl: null,
+        solutionsUrl: null
+      },
+      // NECTA
+      {
+        id: 'necta-pub',
+        title: 'NECTA Official Examination Publications & Formats',
+        subject: 'PSLE, FTNA, CSEE, ACSEE Formats, Examiners Reports & Guidelines',
+        classLevel: 'STD 7, Form II, IV, VI',
+        year: '2020–2026',
+        type: 'Curriculum',
+        source: 'NECTA',
+        sourceKey: 'necta',
+        availability: 'View at Source',
+        url: 'https://necta.go.tz/publications/all',
+        previewUrl: 'https://necta.go.tz/publications/all',
+        downloadUrl: null,
+        solutionsUrl: null
+      },
+      {
+        id: 'necta-main',
+        title: 'NECTA Official Website & Examination Notices',
+        subject: 'National Examinations & Assessment Policy',
+        classLevel: 'All Levels',
+        year: '2026',
+        type: 'Curriculum',
+        source: 'NECTA',
+        sourceKey: 'necta',
+        availability: 'View at Source',
+        url: 'https://www.necta.go.tz/',
+        previewUrl: 'https://www.necta.go.tz/',
+        downloadUrl: null,
+        solutionsUrl: null
+      }
+    ];
+
+    function setResourceSearchMode(mode) {
+      resourceSearchMode = mode;
+      renderModule('resources');
+    }
+
+    async function runResourceFinder(e) {
+      if (e) e.preventDefault();
+      const input = document.getElementById('finderQueryInput');
+      resourceSearchQuery = (input ? input.value : resourceSearchQuery).trim();
+      const q = resourceSearchQuery.toLowerCase();
+
+      resourceSearchLoading = true;
+      resourceSourceStatus = {};
+      resourceSearchResults = [];
+      renderModule('resources');
+
+      const results = [];
+
+      // 1. Local School Library
+      if (resourceSearchMode === 'all' || resourceSearchMode === 'school') {
+        const localHits = state.resources.filter(r =>
+          !q ||
+          r.title.toLowerCase().includes(q) ||
+          r.subject.toLowerCase().includes(q) ||
+          r.classLevel.toLowerCase().includes(q) ||
+          r.category.toLowerCase().includes(q)
+        ).map(r => ({
+          id: 'local-' + r.id,
+          localId: r.id,
+          title: r.title,
+          subject: r.subject,
+          classLevel: r.classLevel,
+          year: state.academicYear || '2026',
+          type: r.category,
+          source: `${state.schoolName} Library`,
+          availability: r.format || 'School File',
+          url: null,
+          previewUrl: null,
+          downloadUrl: null,
+          solutionsUrl: null,
+          isLocal: true
+        }));
+        results.push(...localHits);
+        resourceSourceStatus['My School Library'] = { ok: true, count: localHits.length };
+      }
+
+      // 2. Verified Curated Index (Maktaba by TETEA, TIE, NECTA)
+      if (resourceSearchMode !== 'school') {
+        const allowedKeys =
+          resourceSearchMode === 'past_papers' ? ['tetea'] :
+          resourceSearchMode === 'textbooks' ? ['tie'] :
+          resourceSearchMode === 'curriculum' ? ['tie', 'necta'] :
+          ['tetea', 'tie', 'necta'];
+
+        const indexHits = VERIFIED_EXTERNAL_INDEX.filter(item => {
+          if (!allowedKeys.includes(item.sourceKey)) return false;
+          if (!q) return true;
+          const hay = `${item.title} ${item.subject} ${item.classLevel} ${item.year} ${item.type} ${item.source}`.toLowerCase();
+          return q.split(/\s+/).some(token => token.length > 1 && hay.includes(token));
+        });
+        results.push(...indexHits);
+        if (allowedKeys.includes('tetea')) {
+          resourceSourceStatus['Maktaba by TETEA'] = { ok: true, note: 'Verified Index', count: indexHits.filter(i => i.sourceKey === 'tetea').length };
+        }
+        if (allowedKeys.includes('tie')) {
+          resourceSourceStatus['TIE'] = { ok: true, note: 'Verified Index', count: indexHits.filter(i => i.sourceKey === 'tie').length };
+        }
+        if (allowedKeys.includes('necta')) {
+          resourceSourceStatus['NECTA'] = { ok: true, note: 'Verified Index', count: indexHits.filter(i => i.sourceKey === 'necta').length };
+        }
+      }
+
+      // 3. Live Official APIs: Google Books & Open Library (for All or Textbooks)
+      if ((resourceSearchMode === 'all' || resourceSearchMode === 'textbooks') && q) {
+        const apiQuery = encodeURIComponent(resourceSearchQuery);
+        const [gbRes, olRes] = await Promise.allSettled([
+          fetch(`https://www.googleapis.com/books/v1/volumes?q=${apiQuery}&maxResults=6`),
+          fetch(`https://openlibrary.org/search.json?q=${apiQuery}&limit=6`)
+        ]);
+
+        // Google Books
+        if (gbRes.status === 'fulfilled' && gbRes.value.ok) {
+          try {
+            const data = await gbRes.value.json();
+            const items = (data.items || []).map(v => {
+              const info = v.volumeInfo || {};
+              const access = v.accessInfo || {};
+              const pdfLink = access.pdf && access.pdf.downloadLink ? access.pdf.downloadLink : null;
+              return {
+                id: 'gb-' + v.id,
+                title: info.title || 'Untitled Book',
+                subject: (info.categories && info.categories[0]) || 'Textbook / Reference',
+                classLevel: info.authors ? info.authors.slice(0, 2).join(', ') : 'General',
+                year: (info.publishedDate || '').slice(0, 4) || 'N/A',
+                type: 'Textbook',
+                source: 'Google Books API',
+                availability: pdfLink ? 'PDF Available' : (info.previewLink ? 'Preview / View at Source' : 'View at Source'),
+                url: info.infoLink || info.canonicalVolumeLink || 'https://books.google.com/',
+                previewUrl: info.previewLink || null,
+                downloadUrl: pdfLink,
+                solutionsUrl: null
+              };
+            });
+            results.push(...items);
+            resourceSourceStatus['Google Books API'] = { ok: true, note: 'Live API', count: items.length };
+          } catch (err) {
+            resourceSourceStatus['Google Books API'] = { ok: false, note: 'Parse error' };
+          }
+        } else {
+          resourceSourceStatus['Google Books API'] = { ok: false, note: 'Unreachable / Rate limited' };
+        }
+
+        // Open Library
+        if (olRes.status === 'fulfilled' && olRes.value.ok) {
+          try {
+            const data = await olRes.value.json();
+            const docs = (data.docs || []).slice(0, 6).map((d, i) => ({
+              id: 'ol-' + (d.key || i),
+              title: d.title || 'Untitled Book',
+              subject: (d.subject && d.subject[0]) || 'Textbook / Library',
+              classLevel: d.author_name ? d.author_name.slice(0, 2).join(', ') : 'General',
+              year: d.first_publish_year ? String(d.first_publish_year) : 'N/A',
+              type: 'Textbook',
+              source: 'Open Library API',
+              availability: d.has_fulltext ? 'Full Text at Source' : 'View at Source',
+              url: d.key ? `https://openlibrary.org${d.key}` : 'https://openlibrary.org/',
+              previewUrl: d.key ? `https://openlibrary.org${d.key}` : null,
+              downloadUrl: null,
+              solutionsUrl: null
+            }));
+            results.push(...docs);
+            resourceSourceStatus['Open Library API'] = { ok: true, note: 'Live API', count: docs.length };
+          } catch (err) {
+            resourceSourceStatus['Open Library API'] = { ok: false, note: 'Parse error' };
+          }
+        } else {
+          resourceSourceStatus['Open Library API'] = { ok: false, note: 'Unreachable' };
+        }
+      }
+
+      resourceSearchResults = results;
+      resourceSearchLoading = false;
+      renderModule('resources');
+    }
+
+    function viewResources() {
+      const canUpload = canAccessAdmin();
+      const modes = [
+        { id: 'all', label: 'Search All Sources', icon: 'fa-globe' },
+        { id: 'past_papers', label: 'Past Papers (TETEA)', icon: 'fa-file-pdf' },
+        { id: 'textbooks', label: 'Textbooks (TIE & APIs)', icon: 'fa-book' },
+        { id: 'curriculum', label: 'Curriculum (TIE & NECTA)', icon: 'fa-scroll' },
+        { id: 'school', label: 'My School Library', icon: 'fa-school' }
+      ];
+
+      const statusEntries = Object.entries(resourceSourceStatus);
+      const showingFinder = resourceSearchLoading || resourceSearchResults.length > 0 || statusEntries.length > 0;
+
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h1 class="font-display font-extrabold text-2xl text-navy dark:text-white">Smart Educational Resource Finder</h1>
+              <p class="text-xs text-slate-500 mt-0.5">Live Google Books &amp; Open Library APIs + Verified Maktaba by TETEA, TIE &amp; NECTA index.</p>
+            </div>
+            ${canUpload
+              ? `<button onclick="openUploadResourceModal()" class="px-5 py-2.5 rounded-xl bg-royal hover:bg-navy text-white text-xs font-bold shadow-glow transition flex items-center gap-2 shrink-0"><i class="fa-solid fa-cloud-arrow-up"></i> Upload to School Library</button>`
+              : `<span class="px-3 py-1.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-semibold">View &amp; Download Only</span>`
+            }
+          </div>
+
+          <!-- Search Finder Card (Preserves Black/Gold/Teal Theme) -->
+          <div class="rounded-3xl p-5 sm:p-6 bg-[#0B0B0C] text-[#F8F7F4] border border-[#D4A84F]/40 shadow-soft space-y-4">
+            <div class="flex flex-wrap gap-2">
+              ${modes.map(m => `
+                <button onclick="setResourceSearchMode('${m.id}')" class="px-3.5 py-2 rounded-full text-xs font-bold transition flex items-center gap-1.5 ${
+                  resourceSearchMode === m.id
+                    ? 'bg-[#D4A84F] text-[#0B0B0C] shadow-sm'
+                    : 'bg-[#12383D]/70 text-[#F8F7F4] hover:bg-[#12383D] border border-white/10'
+                }">
+                  <i class="fa-solid ${m.icon}"></i> ${m.label}
+                </button>
+              `).join('')}
+            </div>
+
+            <form onsubmit="runResourceFinder(event)" class="flex flex-col sm:flex-row gap-3">
+              <div class="relative flex-1">
+                <i class="fa-solid fa-magnifying-glass text-[#D4A84F] text-sm absolute left-4 top-1/2 -translate-y-1/2"></i>
+                <input
+                  id="finderQueryInput"
+                  type="text"
+                  value="${resourceSearchQuery.replace(/"/g, '&quot;')}"
+                  placeholder='Search e.g. "Form Two Mathematics 2025", "Chemistry Form 4", "Physics textbook"...'
+                  class="w-full pl-11 pr-4 py-3 rounded-2xl bg-white/10 border border-[#D4A84F]/35 text-[#F8F7F4] placeholder-slate-400 text-sm focus:outline-none focus:border-[#D4A84F]"
+                />
+              </div>
+              <button type="submit" class="px-7 py-3 rounded-2xl bg-[#D4A84F] hover:bg-[#F0CB75] text-[#0B0B0C] font-display font-bold text-sm transition shrink-0 flex items-center justify-center gap-2">
+                <i class="fa-solid fa-search"></i> Search Sources
+              </button>
+            </form>
+
+            ${statusEntries.length ? `
+              <div class="flex flex-wrap gap-2 pt-1 text-[11px]">
+                ${statusEntries.map(([name, st]) => `
+                  <span class="px-2.5 py-1 rounded-full border ${
+                    st.ok
+                      ? 'bg-emerald-500/15 border-emerald-400/40 text-emerald-300'
+                      : 'bg-red-500/15 border-red-400/40 text-red-300'
+                  }">
+                    <i class="fa-solid ${st.ok ? 'fa-circle-check' : 'fa-triangle-exclamation'} mr-1"></i>
+                    ${name}: ${st.ok ? `${st.count} found (${st.note || 'OK'})` : st.note}
+                  </span>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+
+          ${resourceSearchLoading ? `
+            <div class="p-10 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center">
+              <i class="fa-solid fa-spinner fa-spin text-3xl text-[#D4A84F] mb-3"></i>
+              <p class="font-bold text-sm text-navy dark:text-white">Querying live APIs &amp; verified educational sources...</p>
+            </div>
+          ` : showingFinder ? `
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="font-display font-bold text-lg text-navy dark:text-white">
+                  Search Results (${resourceSearchResults.length})
+                </h2>
+                <button onclick="resourceSearchQuery=''; resourceSearchResults=[]; resourceSourceStatus={}; renderModule('resources')" class="text-xs font-bold text-bright hover:underline">Clear Search</button>
+              </div>
+              ${resourceSearchResults.length ? `
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                  ${resourceSearchResults.map(res => `
+                    <div class="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-card flex flex-col justify-between gap-4">
+                      <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                          <span class="px-2.5 py-1 rounded-full bg-[#12383D] text-[#D4A84F] text-[10px] font-bold">${res.source}</span>
+                          <span class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10px] font-semibold">${res.type}</span>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-navy dark:text-white leading-snug">${res.title}</h3>
+                        <dl class="mt-3 space-y-1 text-xs text-slate-600 dark:text-slate-400">
+                          <div><strong class="text-slate-800 dark:text-slate-200">Subject:</strong> ${res.subject}</div>
+                          <div><strong class="text-slate-800 dark:text-slate-200">Class / Author:</strong> ${res.classLevel}</div>
+                          <div><strong class="text-slate-800 dark:text-slate-200">Year:</strong> ${res.year}</div>
+                          <div><strong class="text-slate-800 dark:text-slate-200">Availability:</strong> <span class="text-emerald-600 dark:text-emerald-400 font-semibold">${res.availability}</span></div>
+                        </dl>
+                      </div>
+                      <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+                        ${res.isLocal ? `
+                          <button onclick="showToast('Opening ${res.title.replace(/'/g, "\\'")} from school library...')" class="flex-1 py-2 rounded-xl bg-royal text-white text-xs font-bold">Open File</button>
+                          ${canUpload ? `<button onclick="deleteResource(${res.localId})" class="px-3 py-2 rounded-xl bg-urgent/10 text-urgent text-xs font-bold"><i class="fa-solid fa-trash"></i></button>` : ''}
+                        ` : `
+                          ${res.previewUrl ? `<a href="${res.previewUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2 px-3 rounded-xl bg-[#D4A84F] text-[#0B0B0C] hover:bg-[#F0CB75] text-[11px] font-bold transition">Preview PDF / View</a>` : ''}
+                          ${res.downloadUrl ? `<a href="${res.downloadUrl}" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-emeraldBrand text-white text-[11px] font-bold transition">Download</a>` : ''}
+                          ${res.solutionsUrl ? `<a href="${res.solutionsUrl}" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-[#12383D] text-white text-[11px] font-bold transition">View Solutions</a>` : ''}
+                          ${res.url ? `<a href="${res.url}" target="_blank" rel="noopener noreferrer" class="w-full text-center py-2 px-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-[#D4A84F] text-[11px] font-bold text-navy dark:text-white transition"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i>Visit Original Source</a>` : ''}
+                        `}
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : `
+                <div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 text-center">
+                  <p class="font-bold text-slate-600 dark:text-slate-300">No matching resources found for "${resourceSearchQuery}".</p>
+                  <p class="text-xs text-slate-500 mt-1">Try broader keywords like "Mathematics", "Physics", or "Form 2".</p>
+                </div>
+              `}
+            </div>
+          ` : ''}
+
+          <!-- Local School Library Section -->
+          <div class="space-y-3 pt-2">
+            <h2 class="font-display font-bold text-lg text-navy dark:text-white">My School Library (${state.resources.length})</h2>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              ${state.resources.map(r => `
+                <div class="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-card flex flex-col justify-between">
+                  <div>
+                    <span class="px-2.5 py-1 rounded-full bg-royal/10 text-royal dark:text-gold text-[10px] font-bold">${r.category}</span>
+                    <h3 class="font-display font-bold text-base text-navy dark:text-white mt-3">${r.title}</h3>
+                    <p class="text-xs text-slate-500 mt-1">${r.subject} • ${r.classLevel} • ${r.format}</p>
+                  </div>
+                  <div class="mt-4 flex gap-2">
+                    <button onclick="showToast('Opening ${r.title.replace(/'/g, "\\'")}...')" class="flex-1 py-2 rounded-xl bg-bgLight dark:bg-slate-800 hover:bg-royal hover:text-white text-xs font-bold transition">Download</button>
+                    ${canUpload ? `<button onclick="deleteResource(${r.id})" class="px-3 py-2 rounded-xl bg-urgent/10 text-urgent hover:bg-urgent hover:text-white text-xs font-bold transition" title="Delete"><i class="fa-solid fa-trash"></i></button>` : ''}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openUploadResourceModal() {
+      if (!canAccessAdmin()) return;
+      openGenericModal('Upload Resource to School Library', `
+        <form onsubmit="handleAddResource(event)" class="space-y-3 text-sm">
+          <input name="title" required placeholder="Resource Title" class="w-full px-3.5 py-2.5 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+          <div class="grid sm:grid-cols-2 gap-3">
+            <select name="category" class="px-3.5 py-2.5 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <option>Textbooks</option><option>Syllabuses</option><option>Worksheets</option><option>Past Papers</option><option>Laboratory Guides</option><option>Teaching Notes</option>
+            </select>
+            <input name="subject" required placeholder="Subject (e.g. Mathematics)" class="px-3.5 py-2.5 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <input name="classLevel" required placeholder="Class (e.g. Form I)" class="px-3.5 py-2.5 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+            <select name="format" class="px-3.5 py-2.5 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <option>PDF</option><option>DOCX</option><option>PPTX</option><option>XLSX</option><option>Video</option>
+            </select>
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-royal text-white font-bold">Save Resource</button>
+        </form>
+      `);
+    }
+
+    function handleAddResource(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.resources.unshift({
+        id: Date.now(),
+        title: fd.get('title'),
+        category: fd.get('category'),
+        subject: fd.get('subject'),
+        classLevel: fd.get('classLevel'),
+        format: fd.get('format')
+      });
+      saveState();
+      closeModal('genericModal');
+      renderModule('resources');
+      showToast('Resource added to school library!');
+    }
+
+    function deleteResource(id) {
+      state.resources = state.resources.filter(r => r.id !== id);
+      saveState();
+      renderModule('resources');
+      showToast('Resource removed.', 'info');
+    }
+
+    /* ---------- Lesson Plans Module ---------- */
+    function viewLessonPlans() {
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h1 class="font-display font-extrabold text-2xl text-navy dark:text-white">Lesson Plan Management</h1>
+              <p class="text-sm text-slate-500">Create, edit, duplicate, and track your lesson plans.</p>
+            </div>
+            <button onclick="openNewLessonPlanModal()" class="px-5 py-2.5 rounded-xl bg-royal hover:bg-navy text-white text-xs font-bold shadow-glow transition">+ Create Lesson Plan</button>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-5">
+            ${state.lessonPlans.map(lp => `
+              <div class="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-card flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="px-2.5 py-1 rounded-full bg-royal/10 text-royal dark:text-gold text-[10px] font-bold">${lp.subject} • ${lp.classLevel}</span>
+                    <button onclick="toggleLessonPlanStatus(${lp.id})" class="px-2.5 py-1 rounded-full text-[10px] font-bold ${lp.status === 'Completed' ? 'bg-emeraldBrand/15 text-emeraldBrand' : 'bg-gold/20 text-amber-700 dark:text-gold'}">${lp.status}</button>
+                  </div>
+                  <h3 class="font-display font-bold text-base text-navy dark:text-white">${lp.topic}</h3>
+                  <p class="text-xs text-slate-500 mt-0.5"><i class="fa-regular fa-calendar mr-1"></i>${lp.date}</p>
+                  <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">${lp.objectives}</p>
+                </div>
+                <div class="flex gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+                  <button onclick="window.print()" class="flex-1 py-2 rounded-xl bg-bgLight dark:bg-slate-800 hover:bg-royal hover:text-white text-xs font-bold transition"><i class="fa-solid fa-print mr-1"></i>Print</button>
+                  <button onclick="deleteLessonPlan(${lp.id})" class="px-3 py-2 rounded-xl bg-urgent/10 text-urgent hover:bg-urgent hover:text-white text-xs font-bold transition"><i class="fa-solid fa-trash"></i></button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function openNewLessonPlanModal() {
+      openGenericModal('Create New Lesson Plan', `
+        <form onsubmit="handleAddLessonPlan(event)" class="space-y-3 text-sm">
+          <div class="grid sm:grid-cols-2 gap-3">
+            <input name="subject" required placeholder="Subject (e.g. Mathematics)" class="px-3.5 py-2.5 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+            <input name="classLevel" required placeholder="Class (e.g. Form I)" class="px-3.5 py-2.5 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <input name="topic" required placeholder="Main Topic" class="px-3.5 py-2.5 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+            <input name="date" type="date" required value="2026-12-17" class="px-3.5 py-2.5 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+          </div>
+          <textarea name="objectives" rows="3" required placeholder="Learning Objectives..." class="w-full px-3.5 py-2.5 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></textarea>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-royal text-white font-bold">Save Lesson Plan</button>
+        </form>
+      `);
+    }
+
+    function handleAddLessonPlan(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.lessonPlans.unshift({
+        id: Date.now(),
+        subject: fd.get('subject'),
+        classLevel: fd.get('classLevel'),
+        date: fd.get('date'),
+        topic: fd.get('topic'),
+        objectives: fd.get('objectives'),
+        status: 'Draft'
+      });
+      saveState();
+      closeModal('genericModal');
+      renderModule('lesson-plans');
+      showToast('Lesson plan saved!');
+    }
+
+    function toggleLessonPlanStatus(id) {
+      const lp = state.lessonPlans.find(x => x.id === id);
+      if (lp) {
+        lp.status = lp.status === 'Completed' ? 'Draft' : 'Completed';
+        saveState();
+        renderModule('lesson-plans');
+      }
+    }
+
+    function deleteLessonPlan(id) {
+      state.lessonPlans = state.lessonPlans.filter(x => x.id !== id);
+      saveState();
+      renderModule('lesson-plans');
+      showToast('Lesson plan deleted.', 'info');
+    }
+
+    /* ---------- Schemes of Work Module ---------- */
+    function viewSchemes() {
+      const total = state.schemes.length;
+      const done = state.schemes.filter(s => s.completed).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h1 class="font-display font-extrabold text-2xl text-navy dark:text-white">Scheme of Work Management</h1>
+              <p class="text-sm text-slate-500">Track weekly syllabus coverage and mark completed topics.</p>
+            </div>
+            <span class="px-4 py-2 rounded-xl bg-emeraldBrand/15 text-emeraldBrand text-xs font-bold">Coverage: ${pct}% (${done}/${total})</span>
+          </div>
+
+          <div class="h-3 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+            <div class="h-full bg-emeraldBrand transition-all duration-300" style="width:${pct}%"></div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-card overflow-x-auto">
+            <table class="w-full text-left text-xs min-w-[520px]">
+              <thead class="bg-bgLight dark:bg-slate-800 text-slate-500 uppercase">
+                <tr><th class="p-4">Week</th><th class="p-4">Subject &amp; Class</th><th class="p-4">Competence</th><th class="p-4 text-right">Status</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                ${state.schemes.map(s => `
+                  <tr>
+                    <td class="p-4 font-bold">Week ${s.week}</td>
+                    <td class="p-4">${s.subject} • ${s.classLevel}</td>
+                    <td class="p-4">${s.competence}</td>
+                    <td class="p-4 text-right">
+                      <button onclick="toggleSchemeComplete(${s.id})" class="px-3 py-1 rounded-full text-[11px] font-bold ${s.completed ? 'bg-emeraldBrand text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200'}">
+                        ${s.completed ? 'Completed' : 'Mark Done'}
+                      </button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleSchemeComplete(id) {
+      const s = state.schemes.find(x => x.id === id);
+      if (s) {
+        s.completed = !s.completed;
+        saveState();
+        renderModule('schemes');
+      }
+    }
+
+    /* ---------- Attendance Module ---------- */
+    function viewAttendance() {
+      const dayRec = (state.attendance && state.attendance[selectedAttendanceDate]) || {};
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h1 class="font-display font-extrabold text-2xl text-navy dark:text-white">Classes &amp; Attendance</h1>
+              <p class="text-sm text-slate-500">Record daily attendance for assigned classes.</p>
+            </div>
+            <input type="date" value="${selectedAttendanceDate}" onchange="selectedAttendanceDate=this.value; renderModule('attendance')" class="px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold" />
+          </div>
+          <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-card overflow-x-auto">
+            <table class="w-full text-left text-xs min-w-[520px]">
+              <thead class="bg-bgLight dark:bg-slate-800 text-slate-500 uppercase">
+                <tr><th class="p-4">Student ID</th><th class="p-4">Student Name</th><th class="p-4">Class</th><th class="p-4 text-right">Attendance</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                ${state.students.map(st => {
+                  const status = dayRec[st.id] || 'Present';
+                  return `
+                    <tr>
+                      <td class="p-4 font-mono">${st.id}</td>
+                      <td class="p-4 font-bold text-navy dark:text-white">${st.name}</td>
+                      <td class="p-4">${st.classLevel}</td>
+                      <td class="p-4 text-right space-x-1">
+                        ${['Present', 'Absent', 'Late', 'Excused'].map(opt => `
+                          <button onclick="setAttendance('${st.id}','${opt}')" class="px-2.5 py-1 rounded-full text-[10px] font-bold transition ${status === opt ? 'bg-royal text-white' : 'bg-bgLight dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${opt}</button>
+                        `).join('')}
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function setAttendance(studentId, status) {
+      if (!state.attendance) state.attendance = {};
+      if (!state.attendance[selectedAttendanceDate]) state.attendance[selectedAttendanceDate] = {};
+      state.attendance[selectedAttendanceDate][studentId] = status;
+      saveState();
+      renderModule('attendance');
+    }
+
+    /* ---------- Assessment Records Module ---------- */
+    function viewAssessments() {
+      const canManage = canAccessAdmin();
+      const allClasses = state.classes || defaultState.classes;
+      const allSubjects = state.subjects || defaultState.subjects;
+      const classStudents = state.students.filter(s => s.classLevel.toUpperCase() === assessClassFilter.toUpperCase());
+      const assessTypes = ['Class Test', 'Weekly Test', 'Monthly Test', 'Quiz', 'Assignment', 'Midterm', 'Terminal', 'Annual'];
+
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div>
+              <h1 class="font-display font-extrabold text-2xl text-navy dark:text-white">Student Assessment Records</h1>
+              <p class="text-sm text-slate-500">
+                Class: <strong>${assessClassFilter}</strong> • Subject: <strong>${assessSubjectFilter}</strong> • Scale: <strong>${state.gradingScale === 'primary_af' ? 'Primary A–F' : 'Secondary NECTA A–F'}</strong>
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select onchange="state.gradingScale=this.value; saveState(); renderModule('assessments')" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+                <option value="secondary_necta" ${state.gradingScale === 'secondary_necta' ? 'selected' : ''}>Secondary (NECTA)</option>
+                <option value="primary_af" ${state.gradingScale === 'primary_af' ? 'selected' : ''}>Primary (A–F)</option>
+              </select>
+              ${canManage ? `
+                <button onclick="openManageSubjectsModal()" class="px-3.5 py-2 rounded-xl bg-gold text-navy text-xs font-bold hover:bg-amber-400 transition">
+                  <i class="fa-solid fa-book mr-1"></i>Manage Subjects
+                </button>
+                <button onclick="openAddStudentModal()" class="px-3.5 py-2 rounded-xl bg-royal text-white text-xs font-bold hover:bg-navy transition">
+                  <i class="fa-solid fa-user-plus mr-1"></i>Add Student
+                </button>
+              ` : `
+                <span class="px-3 py-1.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-semibold">Marks Entry Only</span>
+              `}
+            </div>
+          </div>
+
+          <!-- Class, Subject & Type Selectors -->
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-card flex flex-wrap items-center gap-3">
+            <div class="flex items-center gap-2">
+              <label class="text-xs font-bold uppercase tracking-wider text-slate-500">Class:</label>
+              <select onchange="assessClassFilter=this.value; renderModule('assessments')" class="px-3.5 py-2 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold text-navy dark:text-white">
+                ${allClasses.map(c => `<option value="${c}" ${c === assessClassFilter ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </div>
+            <div class="flex items-center gap-2">
+              <label class="text-xs font-bold uppercase tracking-wider text-slate-500">Subject:</label>
+              <select onchange="assessSubjectFilter=this.value; renderModule('assessments')" class="px-3.5 py-2 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold text-navy dark:text-white">
+                ${allSubjects.map(s => `<option value="${s}" ${s === assessSubjectFilter ? 'selected' : ''}>${s}</option>`).join('')}
+              </select>
+            </div>
+            <div class="flex items-center gap-2">
+              <label class="text-xs font-bold uppercase tracking-wider text-slate-500">Type:</label>
+              <select onchange="assessTypeFilter=this.value; renderModule('assessments')" class="px-3.5 py-2 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold text-navy dark:text-white">
+                ${assessTypes.map(t => `<option value="${t}" ${t === assessTypeFilter ? 'selected' : ''}>${t}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-8 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-card overflow-x-auto">
+              <table class="w-full text-left text-xs min-w-[560px]">
+                <thead class="bg-bgLight dark:bg-slate-800 text-slate-500 uppercase">
+                  <tr>
+                    <th class="p-4">Student ID</th>
+                    <th class="p-4">Student Name</th>
+                    <th class="p-4">Marks (/100)</th>
+                    <th class="p-4">Grade</th>
+                    ${canManage ? `<th class="p-4 text-right">Edit</th>` : ''}
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  ${classStudents.length ? classStudents.map(st => {
+                    const rec = state.assessments.find(a =>
+                      a.studentName === st.name &&
+                      a.subject === assessSubjectFilter &&
+                      a.type === assessTypeFilter
+                    );
+                    const marks = rec ? rec.marks : '';
+                    const pct = rec ? Math.round((rec.marks / (rec.max || 100)) * 100) : null;
+                    return `
+                      <tr>
+                        <td class="p-4 font-mono text-slate-500">${st.id}</td>
+                        <td class="p-4 font-bold text-navy dark:text-white">${st.name}</td>
+                        <td class="p-4">
+                          <div class="flex items-center gap-2">
+                            <input
+                              type="number"
+                              min="0"
+                              max="100"
+                              value="${marks}"
+                              placeholder="0-100"
+                              onchange="saveStudentMark('${st.id}', '${st.name.replace(/'/g, "\\'")}', this.value)"
+                              class="w-20 px-2.5 py-1.5 rounded-lg bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold text-navy dark:text-white focus:outline-none focus:border-bright"
+                            />
+                            ${pct !== null ? `<span class="text-slate-500">(${pct}%)</span>` : ''}
+                          </div>
+                        </td>
+                        <td class="p-4">
+                          ${pct !== null
+                            ? `<span class="px-2.5 py-0.5 rounded-full bg-royal/10 text-royal dark:text-gold font-bold">${calculateGrade(pct)}</span>`
+                            : `<span class="text-slate-400">—</span>`
+                          }
+                        </td>
+                        ${canManage ? `
+                          <td class="p-4 text-right space-x-1">
+                            <button onclick="openEditStudentModal('${st.id}')" class="p-1.5 rounded-lg text-bright hover:bg-bright/10" title="Edit Student"><i class="fa-solid fa-pen"></i></button>
+                            <button onclick="deleteStudent('${st.id}')" class="p-1.5 rounded-lg text-urgent hover:bg-urgent/10" title="Delete Student"><i class="fa-solid fa-trash"></i></button>
+                          </td>
+                        ` : ''}
+                      </tr>
+                    `;
+                  }).join('') : `
+                    <tr>
+                      <td colspan="${canManage ? 5 : 4}" class="p-8 text-center text-slate-500">
+                        No students registered in <strong>${assessClassFilter}</strong> yet.
+                        ${canManage ? `<button onclick="openAddStudentModal()" class="text-bright font-bold underline ml-1">Add a student</button>` : ''}
+                      </td>
+                    </tr>
+                  `}
+                </tbody>
+              </table>
+            </div>
+            <div class="lg:col-span-4 bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-card h-72">
+              <canvas id="assessChart"></canvas>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveStudentMark(studentId, studentName, rawVal) {
+      const val = Number(rawVal);
+      if (isNaN(val) || val < 0 || val > 100) {
+        showToast('Enter marks between 0 and 100.', 'error');
+        return;
+      }
+      const idx = state.assessments.findIndex(a =>
+        a.studentName === studentName &&
+        a.subject === assessSubjectFilter &&
+        a.type === assessTypeFilter
+      );
+      if (idx >= 0) {
+        state.assessments[idx].marks = val;
+        state.assessments[idx].max = 100;
+      } else {
+        state.assessments.push({
+          id: Date.now(),
+          studentName,
+          subject: assessSubjectFilter,
+          type: assessTypeFilter,
+          marks: val,
+          max: 100
+        });
+      }
+      saveState();
+      renderModule('assessments');
+      showToast(`Saved ${val}% for ${studentName} (${assessSubjectFilter})`);
+    }
+
+    function openAddStudentModal() {
+      if (!canAccessAdmin()) return;
+      const allClasses = state.classes || defaultState.classes;
+      openGenericModal('Add New Student', `
+        <form onsubmit="handleAddStudent(event)" class="space-y-3 text-sm">
+          <input name="id" required placeholder="Student ID (e.g. STD-105)" class="w-full px-3.5 py-2.5 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+          <input name="name" required placeholder="Full Student Name" class="w-full px-3.5 py-2.5 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+          <select name="classLevel" class="w-full px-3.5 py-2.5 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            ${allClasses.map(c => `<option value="${c}" ${c === assessClassFilter ? 'selected' : ''}>${c}</option>`).join('')}
+          </select>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-royal text-white font-bold">Add Student</button>
+        </form>
+      `);
+    }
+
+    function handleAddStudent(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.students.push({
+        id: fd.get('id').trim(),
+        name: fd.get('name').trim(),
+        classLevel: fd.get('classLevel'),
+        scores: [0, 0, 0],
+        attendance: 100
+      });
+      assessClassFilter = fd.get('classLevel');
+      saveState();
+      closeModal('genericModal');
+      renderModule('assessments');
+      showToast('Student added!');
+    }
+
+    function openEditStudentModal(id) {
+      if (!canAccessAdmin()) return;
+      const st = state.students.find(x => x.id === id);
+      if (!st) return;
+      const allClasses = state.classes || defaultState.classes;
+      openGenericModal('Edit Student', `
+        <form onsubmit="handleEditStudent(event,'${st.id}')" class="space-y-3 text-sm">
+          <input name="name" required value="${st.name}" class="w-full px-3.5 py-2.5 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+          <select name="classLevel" class="w-full px-3.5 py-2.5 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            ${allClasses.map(c => `<option value="${c}" ${c.toUpperCase() === st.classLevel.toUpperCase() ? 'selected' : ''}>${c}</option>`).join('')}
+          </select>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-royal text-white font-bold">Save Changes</button>
+        </form>
+      `);
+    }
+
+    function handleEditStudent(e, id) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const st = state.students.find(x => x.id === id);
+      if (st) {
+        const oldName = st.name;
+        st.name = fd.get('name').trim();
+        st.classLevel = fd.get('classLevel');
+        state.assessments.forEach(a => { if (a.studentName === oldName) a.studentName = st.name; });
+      }
+      saveState();
+      closeModal('genericModal');
+      renderModule('assessments');
+      showToast('Student updated!');
+    }
+
+    function deleteStudent(id) {
+      if (!canAccessAdmin()) return;
+      state.students = state.students.filter(s => s.id !== id);
+      saveState();
+      renderModule('assessments');
+      showToast('Student removed.', 'info');
+    }
+
+    function openManageSubjectsModal() {
+      if (!canAccessAdmin()) return;
+      const list = state.subjects || defaultState.subjects;
+      openGenericModal('Manage Subjects', `
+        <div class="space-y-4 text-sm">
+          <form onsubmit="handleAddSubject(event)" class="flex gap-2">
+            <input name="subject" required placeholder="New subject name..." class="flex-1 px-3.5 py-2 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-royal text-white text-xs font-bold">+ Add</button>
+          </form>
+          <div class="flex flex-wrap gap-2">
+            ${list.map(sub => `
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+                ${sub}
+                <button type="button" onclick="deleteSubject('${sub.replace(/'/g, "\\'")}')" class="text-urgent hover:opacity-75"><i class="fa-solid fa-xmark"></i></button>
+              </span>
+            `).join('')}
+          </div>
+        </div>
+      `);
+    }
+
+    function handleAddSubject(e) {
+      e.preventDefault();
+      const val = new FormData(e.target).get('subject').trim();
+      if (!val) return;
+      if (!state.subjects) state.subjects = defaultState.subjects.slice();
+      if (!state.subjects.includes(val)) state.subjects.push(val);
+      saveState();
+      openManageSubjectsModal();
+      renderModule('assessments');
+      showToast(`Subject "${val}" added!`);
+    }
+
+    function deleteSubject(name) {
+      state.subjects = (state.subjects || defaultState.subjects).filter(s => s !== name);
+      if (assessSubjectFilter === name && state.subjects.length) assessSubjectFilter = state.subjects[0];
+      saveState();
+      openManageSubjectsModal();
+      renderModule('assessments');
+      showToast(`Subject "${name}" removed.`, 'info');
+    }
+
+    function initAssessmentChart() {
+      try {
+        const ctx = document.getElementById('assessChart');
+        if (!ctx || typeof Chart === 'undefined') return;
+        const filtered = state.assessments.filter(a => a.subject === assessSubjectFilter && a.type === assessTypeFilter);
+        activeCharts.push(new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: filtered.map(a => a.studentName.split(' ')[0]),
+            datasets: [{ label: `${assessSubjectFilter} %`, data: filtered.map(a => Math.round((a.marks / (a.max || 100)) * 100)), backgroundColor: '#123B8B', borderRadius: 8 }]
+          },
+          options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 100 } } }
+        }));
+      } catch (e) {}
+    }
+
+    /* ---------- Examination Results Module ---------- */
+    function viewResults() {
+      const avg = state.assessments.length
+        ? Math.round(state.assessments.reduce((sum, a) => sum + (a.marks / a.max) * 100, 0) / state.assessments.length)
+        : 0;
+      const highest = state.assessments.length ? Math.max(...state.assessments.map(a => a.marks)) : 0;
+      const lowest = state.assessments.length ? Math.min(...state.assessments.map(a => a.marks)) : 0;
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h1 class="font-display font-extrabold text-2xl text-navy dark:text-white">Examination Results</h1>
+              <p class="text-sm text-slate-500">Status: <strong>${state.resultsStatus}</strong></p>
+            </div>
+            <button onclick="state.resultsStatus='Submitted for Approval'; saveState(); renderModule('results'); showToast('Results submitted for approval!')" class="px-5 py-2.5 rounded-xl bg-emeraldBrand text-white text-xs font-bold">Submit for Approval</button>
+          </div>
+          <div class="grid grid-cols-3 gap-4">
+            <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-card"><p class="text-xs text-slate-500">Class Average</p><p class="font-display font-bold text-2xl text-navy dark:text-white">${avg}%</p></div>
+            <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-card"><p class="text-xs text-slate-500">Highest Score</p><p class="font-display font-bold text-2xl text-emeraldBrand">${highest}%</p></div>
+            <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-card"><p class="text-xs text-slate-500">Lowest Score</p><p class="font-display font-bold text-2xl text-urgent">${lowest}%</p></div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-card h-64">
+            <canvas id="resultsChart"></canvas>
+          </div>
+        </div>
+      `;
+    }
+
+    function initResultsChart() {
+      try {
+        const ctx = document.getElementById('resultsChart');
+        if (!ctx || typeof Chart === 'undefined') return;
+        const counts = { A: 0, B: 0, C: 0, D: 0, F: 0 };
+        state.assessments.forEach(a => { counts[calculateGrade(Math.round((a.marks / a.max) * 100))]++; });
+        activeCharts.push(new Chart(ctx, {
+          type: 'doughnut',
+          data: {
+            labels: Object.keys(counts),
+            datasets: [{ data: Object.values(counts), backgroundColor: ['#10B981', '#2563EB', '#F4B740', '#F97316', '#EF4444'] }]
+          },
+          options: { responsive: true, maintainAspectRatio: false }
+        }));
+      } catch (e) {}
+    }
+
+    /* ---------- Student Academic Progress Module ---------- */
+    function viewProgress() {
+      return `
+        <div class="space-y-6">
+          <h1 class="font-display font-extrabold text-2xl text-navy dark:text-white">Student Academic Progress Tracker</h1>
+          <div class="grid md:grid-cols-2 gap-5">
+            ${state.students.map(st => {
+              const trend = st.scores[st.scores.length - 1] - st.scores[0];
+              const badge = trend > 0 ? 'bg-emeraldBrand/15 text-emeraldBrand' : 'bg-urgent/15 text-urgent';
+              return `
+                <div class="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-card">
+                  <div class="flex items-center justify-between mb-2">
+                    <h3 class="font-display font-bold text-base text-navy dark:text-white">${st.name}</h3>
+                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${badge}">${trend >= 0 ? '+' : ''}${trend}% Trend</span>
+                  </div>
+                  <p class="text-xs text-slate-500">${st.id} • ${st.classLevel} • Attendance: ${st.attendance}%</p>
+                  <p class="text-xs mt-3 text-slate-600 dark:text-slate-300">Recent Scores: <strong>${st.scores.join(' → ')}%</strong></p>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /* ---------- Question Bank & Assignments Module ---------- */
+    function viewQuestions() {
+      return `
+        <div class="space-y-6">
+          <h1 class="font-display font-extrabold text-2xl text-navy dark:text-white">Question Bank &amp; Assignments</h1>
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-card space-y-3">
+              <h3 class="font-display font-bold text-base">Saved Questions (${state.questions.length})</h3>
+              ${state.questions.map(q => `
+                <div class="p-3 rounded-2xl bg-bgLight dark:bg-slate-800 text-xs">
+                  <span class="font-bold text-royal dark:text-gold">${q.subject} • ${q.type}</span>
+                  <p class="mt-1 text-slate-700 dark:text-slate-200">${q.text}</p>
+                </div>
+              `).join('')}
+            </div>
+            <div class="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-card space-y-3">
+              <h3 class="font-display font-bold text-base">Assignments (${state.assignments.length})</h3>
+              ${state.assignments.map(a => `
+                <div class="p-3 rounded-2xl bg-bgLight dark:bg-slate-800 text-xs flex items-center justify-between">
+                  <div>
+                    <p class="font-bold text-navy dark:text-white">${a.title}</p>
+                    <p class="text-slate-500">${a.classLevel} • Due ${a.due}</p>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-emeraldBrand/15 text-emeraldBrand font-bold">${a.submitted}/${a.total}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ---------- Teacher Collaboration Module ---------- */
+    function viewCollaboration() {
+      const posts = state.collabPosts || [];
+      return `
+        <div class="space-y-6">
+          <div>
+            <h1 class="font-display font-extrabold text-2xl text-navy dark:text-white">Teacher Collaboration Center</h1>
+            <p class="text-sm text-slate-500">Share department resources, lesson ideas, and collaborate with fellow educators.</p>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-card">
+            <h3 class="font-display font-bold text-base mb-3">Share a Teaching Idea or Resource</h3>
+            <form onsubmit="handleAddCollabPost(event)" class="space-y-3 text-sm">
+              <div class="grid sm:grid-cols-2 gap-3">
+                <input name="title" required placeholder="Post Title (e.g., Interactive Lab Activity)" class="px-4 py-2.5 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+                <select name="dept" class="px-4 py-2.5 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                  <option>Mathematics</option><option>Physics</option><option>Chemistry &amp; Biology</option><option>English Literature</option><option>General Pedagogy</option>
+                </select>
+              </div>
+              <textarea name="body" required rows="3" placeholder="Share your lesson idea, tip, or collaborative request..." class="w-full px-4 py-2.5 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700 resize-none"></textarea>
+              <button type="submit" class="px-6 py-2.5 rounded-xl bg-royal text-white font-bold text-xs shadow-glow hover:bg-navy transition"><i class="fa-solid fa-paper-plane mr-1.5"></i>Post to Board</button>
+            </form>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-5">
+            ${posts.map(p => `
+              <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-card flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="px-2.5 py-1 rounded-full bg-royal/10 text-royal dark:text-gold text-[10px] font-bold">${p.dept}</span>
+                    <button onclick="likeCollabPost(${p.id})" class="text-xs font-bold text-slate-500 hover:text-emeraldBrand transition"><i class="fa-solid fa-thumbs-up mr-1"></i>${p.likes || 0}</button>
+                  </div>
+                  <h3 class="font-display font-bold text-base text-navy dark:text-white">${p.title}</h3>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Posted by ${p.author}</p>
+                  <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">${p.body}</p>
+                </div>
+                <div class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
+                  ${(p.comments || []).map(c => `<p class="text-xs bg-bgLight dark:bg-slate-800 px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300">${c}</p>`).join('')}
+                  <form onsubmit="addCollabComment(event,${p.id})" class="flex gap-2">
+                    <input name="comment" required placeholder="Add a comment..." class="flex-1 px-3 py-1.5 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
+                    <button type="submit" class="px-3 py-1.5 rounded-xl bg-emeraldBrand text-white text-xs font-bold">Reply</button>
+                  </form>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+    function handleAddCollabPost(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      if (!state.collabPosts) state.collabPosts = [];
+      state.collabPosts.unshift({
+        id: Date.now(), author: state.currentUser.name, dept: fd.get('dept'),
+        title: fd.get('title'), body: fd.get('body'), likes: 0, comments: []
+      });
+      saveState(); renderModule('collaboration');
+      showToast('Post shared with colleagues!');
+    }
+    function likeCollabPost(id) {
+      const p = (state.collabPosts || []).find(x => x.id === id);
+      if (p) { p.likes = (p.likes || 0) + 1; saveState(); renderModule('collaboration'); }
+    }
+    function addCollabComment(e, id) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const p = (state.collabPosts || []).find(x => x.id === id);
+      if (p) {
+        if (!p.comments) p.comments = [];
+        p.comments.push(`${fd.get('comment')} — ${state.currentUser.name}`);
+        saveState(); renderModule('collaboration');
+      }
+    }
+
+    /* ---------- AI Teaching Assistant Module ---------- */
+    function viewAIAssistant() {
+      const hist = state.aiHistory || [];
+      return `
+        <div class="space-y-6">
+          <div>
+            <h1 class="font-display font-extrabold text-2xl text-navy dark:text-white">AI Teaching Assistant</h1>
+            <p class="text-sm text-slate-500">Draft competence-based lesson objectives, classroom activities, assessment questions, and marking guides. Always review before classroom use.</p>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-card">
+            <form onsubmit="generateAIDraft(event)" class="grid sm:grid-cols-12 gap-3 text-sm">
+              <div class="sm:col-span-4">
+                <label class="block text-xs font-bold mb-1">Draft Type</label>
+                <select name="type" class="w-full px-3.5 py-2.5 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                  <option>Lesson Objectives</option>
+                  <option>Competence-Based Activities</option>
+                  <option>Assessment Questions</option>
+                  <option>Marking Guide</option>
+                </select>
+              </div>
+              <div class="sm:col-span-5">
+                <label class="block text-xs font-bold mb-1">Topic &amp; Class</label>
+                <input name="topic" required placeholder="e.g., Linear Equations — FORM I - EAST" class="w-full px-3.5 py-2.5 rounded-xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+              </div>
+              <div class="sm:col-span-3 flex items-end">
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-gold text-navy font-bold text-xs hover:bg-amber-400 transition"><i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>Generate Draft</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="space-y-4">
+            ${hist.map(h => `
+              <div class="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-card space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="px-2.5 py-1 rounded-full bg-gold/20 text-navy dark:text-gold text-[10px] font-bold">${h.type} • ${h.topic}</span>
+                  <div class="flex gap-2">
+                    <button onclick="copyAIDraft(${h.id})" class="px-3 py-1 rounded-lg bg-bgLight dark:bg-slate-800 text-xs font-semibold hover:bg-royal hover:text-white transition"><i class="fa-regular fa-copy mr-1"></i>Copy</button>
+                    <button onclick="insertAIToLessonPlan(${h.id})" class="px-3 py-1 rounded-lg bg-emeraldBrand text-white text-xs font-bold hover:opacity-90 transition"><i class="fa-solid fa-plus mr-1"></i>Insert to Lesson Plan</button>
+                  </div>
+                </div>
+                <textarea rows="3" class="w-full p-3 rounded-2xl bg-bgLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm leading-relaxed">${h.output}</textarea>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+    function generateAIDraft(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const type = fd.get('type');
+      const topic = fd.get('topic');
+      const templates = {
+        'Lesson Objectives': `By the end of the lesson on "${topic}", learners should be able to: (1) Explain core concepts clearly, (2) Demonstrate practical application with examples, and (3) Solve 3 guided practice tasks accurately.`,
+        'Competence-Based Activities': `1. Warm-up (5 min): Think-Pair-Share on "${topic}". 2. Group Task (20 min): Collaborative worksheet with real-life scenarios. 3. Plenary (10 min): Group presentations and peer feedback.`,
+        'Assessment Questions': `1. Define the main concept of "${topic}". 2. Give two real-world examples. 3. Short structured problem applying "${topic}" to solve a classroom scenario.`,
+        'Marking Guide': `Q1 (2 marks): Clear, accurate definition. Q2 (4 marks): 2 marks per valid real-world example. Q3 (4 marks): Method (2 marks) + correct final answer (2 marks).`
+      };
+      if (!state.aiHistory) state.aiHistory = [];
+      state.aiHistory.unshift({ id: Date.now(), type, topic, output: templates[type] || templates['Lesson Objectives'] });
+      saveState(); renderModule('ai-assistant');
+      showToast('Draft generated! Review before using.');
+    }
+    function copyAIDraft(id) {
+      const h = (state.aiHistory || []).find(x => x.id === id);
+      if (!h) return;
+      const ta = document.createElement('textarea');
+      ta.value = h.output;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast('Draft copied to clipboard!');
+    }
+    function insertAIToLessonPlan(id) {
+      const h = (state.aiHistory || []).find(x => x.id === id);
+      if (!h) return;
+      state.lessonPlans.unshift({
+        id: Date.now(), subject: 'General', classLevel: `${selectedClassForTT} - ${selectedStreamForTT}`,
+        date: '2026-12-17', topic: h.topic, objectives: h.output, status: 'Draft'
+      });
+      saveState();
+      showToast('Added to Lesson Plans as a draft!');
+    }
+
+    function viewDevelopment() {
+      return `
+        <div class="space-y-6 max-w-2xl">
+          <h1 class="font-display font-extrabold text-2xl text-navy dark:text-white">Teacher Development</h1>
+          <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-card space-y-4">
+            <div><div class="flex justify-between text-xs font-bold mb-1"><span>Digital Teaching Skills</span><span>80%</span></div><div class="h-2.5 rounded-full bg-bgLight dark:bg-slate-800"><div class="h-full bg-emeraldBrand rounded-full" style="width:80%"></div></div></div>
+            <div><div class="flex justify-between text-xs font-bold mb-1"><span>Classroom Management</span><span>65%</span></div><div class="h-2.5 rounded-full bg-bgLight dark:bg-slate-800"><div class="h-full bg-bright rounded-full" style="width:65%"></div></div></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function viewCalendar() {
+      return `
+        <div class="space-y-6 max-w-2xl">
+          <h1 class="font-display font-extrabold text-2xl text-navy dark:text-white">Academic Calendar &amp; Announcements</h1>
+          <div class="space-y-3">
+            ${state.announcements.map(a => `<div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border-l-4 border-gold shadow-card"><p class="font-bold text-sm">${a.title}</p><p class="text-xs text-slate-500 mt-1">${a.body} • ${a.date}</p></div>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function viewReports() {
+      return `
+        <div class="space-y-6">
+          <h1 class="font-display font-extrabold text-2xl text-navy dark:text-white">Reports &amp; Analytics</h1>
+          <div class="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-card h-72"><canvas id="repChart"></canvas></div>
+        </div>
+      `;
+    }
+    function initReportsChart() {
+      try {
+        const ctx = document.getElementById('repChart');
+        if (!ctx || typeof Chart === 'undefined') return;
+        activeCharts.push(new Chart(ctx, {
+          type: 'line',
+          data: { labels: ['Sep', 'Oct', 'Nov', 'Dec'], datasets: [{ label: 'Avg Attendance %', data: [91, 93, 95, 94], borderColor: '#10B981', tension: 0.35 }] },
+          options: { responsive: true, maintainAspectRatio: false }
+        }));
+      } catch (e) {}
+    }
+
+    function viewProfile() {
+      return `
+        <div class="max-w-lg bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-card">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-royal text-gold font-display font-extrabold text-2xl flex items-center justify-center">${state.currentUser.initials}</div>
+            <div>
+              <h2 class="font-display font-bold text-xl text-navy dark:text-white">${state.currentUser.name}</h2>
+              <p class="text-sm text-bright font-semibold">${state.currentUser.role}</p>
+              <p class="text-xs text-slate-500">${state.currentUser.email}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ---------- Boot Application ---------- */
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme();
+      applyBranding();
+      applyLanguage();
+      initHeroSlider();
+      if (state.currentUser) enterPortal();
+    });
+  </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const API='https://lucky-meadow-674a.thepalmacademy.workers.dev'; // paste your Worker address here, e.g. https://palm-api.yourname.workers.dev
+const el=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const inp='class="px-3 py-2 rounded-xl border border-slate-300 text-slate-900 w-full"',btn='class="px-4 py-2 rounded-xl bg-royal text-white text-sm font-bold"';
+async function api(path,method='GET',body){
+  if(!API)throw new Error('Paste your Worker address into index.html first.');
+  const r=await fetch(API.replace(/\/$/,'')+path,{method,headers:{Authorization:'Bearer '+localStorage.getItem('trp_token')},body:body&&JSON.stringify(body)});
+  const j=await r.json();if(!r.ok)throw new Error(j.error);return j;
+}
+const fail=e=>showToast(e.message,'error');
+
+// Login
+document.querySelectorAll('[onclick*="quickDemoLogin"]').forEach(b=>b.remove());
+el('preview')?.remove();document.querySelector('a[href="#preview"]')?.remove();
+el('loginEmail').value='';el('loginPass').value='';
+function openPortal(){state.currentUser={name:'Admin',email:'',role:'Super Administrator',initials:'AD'};saveState();enterPortal()}
+async function handleLoginSubmit(e){
+  e.preventDefault();
+  try{const j=await api('/login','POST',{email:el('loginEmail').value.trim(),password:el('loginPass').value});
+    localStorage.setItem('trp_token',j.token);el('loginPass').value='';closeModal('authModal');state.activeModule='dashboard';openPortal()}catch(x){fail(x)}
+}
+const oldLogout=logout;
+logout=function(){localStorage.removeItem('trp_token');oldLogout()};
+if(+(localStorage.getItem('trp_token')||'').split('.')[0]>Date.now())setTimeout(openPortal);else if(state.currentUser)oldLogout();
+
+// Gallery
+(function(){
+  const s=document.createElement('section');s.id='gallery';s.className='py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full';
+  s.innerHTML='<p class="text-xs font-bold tracking-widest text-royal dark:text-gold">GALLERY</p><h2 class="font-display font-extrabold text-3xl text-navy dark:text-white mt-2 mb-8">Life at The Palm Academy</h2><div id="galGrid" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>';
+  const a=el('about');a?a.after(s):el('landingView').appendChild(s);
+  const l=document.querySelector('header nav a[href="#about"]');
+  if(l){const g=l.cloneNode();g.href='#gallery';g.removeAttribute('data-i18n');g.textContent='Gallery';l.after(g)}
+})();
+async function loadGallery(){
+  try{const list=await api('/photos');
+    for(const id of ['galGrid','galAdmin']){const box=el(id);if(!box)continue;box.textContent=list.length?'':'No photos yet.';
+      list.forEach(p=>{const f=document.createElement('figure');f.innerHTML=`<img class="w-full aspect-[4/3] object-cover rounded-2xl" src="${esc(p.src)}" alt="${esc(p.cap||'School photo')}"><figcaption class="text-xs mt-1">${esc(p.cap||'')}</figcaption>`;
+        if(id==='galAdmin'){const b=document.createElement('button');b.textContent='Delete';b.className='text-xs font-bold text-red-600';b.onclick=()=>{if(confirm('Delete this photo?'))api('/photos?id='+p.id,'DELETE').then(loadGallery,fail)};f.appendChild(b)}
+        box.appendChild(f)})}
+  }catch(e){if(el('galGrid'))el('galGrid').textContent='Photos are not connected yet.'}
+}
+loadGallery();
+function smaller(file){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.7))};i.onerror=()=>no(new Error('Not a readable picture'));i.src=URL.createObjectURL(file)})}
+async function addPhotos(b){
+  b.disabled=true;
+  try{for(const f of el('gFile').files)await api('/photos','POST',{cap:el('gCap').value.trim(),src:await smaller(f)});showToast('Photos uploaded.');el('gFile').value=''}catch(e){fail(e)}
+  b.disabled=false;loadGallery();
+}
+const oldSidebar=renderSidebar;
+renderSidebar=function(){oldSidebar();el('sidebarNav').insertAdjacentHTML('afterbegin','<button onclick="navigateTo(\'gallery\')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-left text-slate-300 hover:bg-white/10"><i class="fa-solid fa-images w-4"></i>Gallery</button>')};
+const oldRender=renderModule;
+renderModule=function(m){
+  if(m!=='gallery'){oldRender(m);if(m==='results')loadLists();return}
+  destroyCharts();
+  el('moduleContainer').innerHTML=`<div class="space-y-4"><h1 class="font-display font-extrabold text-2xl">Gallery</h1><div class="grid sm:grid-cols-3 gap-2"><input id="gCap" ${inp} placeholder="Caption"><input id="gFile" ${inp} type="file" accept="image/*" multiple><button ${btn} onclick="addPhotos(this)">Upload photos</button></div><div id="galAdmin" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div></div>`;
+  loadGallery();
+};
+
+// Results
+function viewResults(){return `<div class="space-y-3"><h1 class="font-display font-extrabold text-2xl">Examination results</h1>
+<div class="grid sm:grid-cols-2 gap-2"><input id="xExam" ${inp} placeholder="Exam name, e.g. Midterm 2026"><input ${inp} type="file" accept=".xlsx,.xls" onchange="upExcel(this)"></div>
+<p class="text-xs">Type the exam name, then choose your Excel file. One sheet per class, columns: Name, then one per subject.</p>
+<div class="flex flex-wrap gap-2"><select id="rPick" ${inp} style="max-width:320px" onchange="showResult()"></select><button ${btn} onclick="window.print()">Print</button><button ${btn} onclick="delResult()">Delete shown results</button></div>
+<div id="rOut" class="overflow-x-auto"></div></div>`}
+function initResultsChart(){}
+const picked=()=>el('rPick').value?JSON.parse(el('rPick').value):null;
+const qs=p=>'/marks?'+new URLSearchParams({exam:p.exam,cls:p.cls});
+async function loadLists(want){
+  try{const l=await api('/lists'),s=el('rPick');s.textContent='';
+    l.forEach(p=>s.add(new Option(p.cls+' – '+p.exam,JSON.stringify({exam:p.exam,cls:p.cls}))));
+    if(want)s.value=JSON.stringify(want);showResult()}catch(e){fail(e)}
+}
+async function upExcel(input){
+  const exam=el('xExam').value.trim(),f=input.files[0];
+  if(!exam||!f){input.value='';return showToast('Type the exam name first.','error')}
+  try{const wb=XLSX.read(await f.arrayBuffer()),done=[],skipped=[];
+    for(const cls of wb.SheetNames){
+      const A=XLSX.utils.sheet_to_json(wb.Sheets[cls],{header:1,defval:''});
+      const h=A.findIndex(r=>r.some(c=>/name|jina/i.test(c)));
+      if(h<0){skipped.push(cls);continue}
+      const H=A[h].map(c=>String(c).trim()),n=H.findIndex(c=>/name|jina/i.test(c));
+      const subs=H.map((s,i)=>i).filter(i=>i!==n&&H[i]&&!/^(s\/?n|no\.?|id|sex|gender|jinsia|class|total|ttl|avg|average|grade|g|pos|position|rank|division|points?)$/i.test(H[i]));
+      const rows=[];
+      A.slice(h+1).forEach(r=>{const student=String(r[n]).trim();if(!student)return;subs.forEach(i=>{const v=parseFloat(r[i]);if(v>=0&&v<=100)rows.push({student,subject:H[i],mark:v})})});
+      if(!rows.length){skipped.push(cls);continue}
+      await api('/marks','PUT',{exam,cls,rows});done.push(cls);
+    }
+    showToast(done.length?'Loaded: '+done.join(', ')+(skipped.length?'. Skipped: '+skipped.join(', '):''):'No marks found. Check for a Name column and number marks.',done.length?'success':'error');
+    loadLists(done[0]&&{exam,cls:done[0]});
+  }catch(e){fail(e)}
+  input.value='';
+}
+async function showResult(){
+  const p=picked(),out=el('rOut');if(!p){out.textContent='No results yet.';return}
+  try{const data=await api(qs(p)),subs=[...new Set(data.map(d=>d.subject))],st={};
+    data.forEach(d=>(st[d.student]=st[d.student]||{})[d.subject]=d.mark);
+    const c=p.cls.toLowerCase(),form=/form/.test(c),low=/kg|(std|standard|class)\s*[1-3i]+\b/.test(c)&&!/iv/.test(c);
+    const g=m=>{const cut=form?[75,65,45,30]:low?[95,70,60,50,40]:[81,61,41,21],L=low?['A+','A','B','C','D','F']:['A','B','C','D','F'];const i=cut.findIndex(x=>m>=x);return L[i<0?cut.length:i]};
+    const rows=Object.entries(st).map(([name,m])=>{const v=Object.values(m),total=v.reduce((a,b)=>a+b,0),avg=total/(form?v.length:subs.length);
+      const pts=v.map(x=>x>=75?1:x>=65?2:x>=45?3:x>=30?4:5).sort((a,b)=>a-b),P=Math.round(v.length<7?pts.reduce((a,b)=>a+b,0)*7/v.length:pts.slice(0,7).reduce((a,b)=>a+b,0));
+      return {name,m,total,avg,div:P<=17?'I':P<=21?'II':P<=25?'III':P<=33?'IV':'0'}}).sort((a,b)=>b.total-a.total);
+    const td=x=>`<td class="border px-2 py-1">${x}</td>`;
+    out.innerHTML=`<h2 class="font-bold text-center mb-2">THE PALM ACADEMY<br>${esc(p.cls)} – ${esc(p.exam)}</h2><table class="w-full text-sm border"><tr>${['Pos','Name',...subs.map(esc),'Total','Avg',form?'Division':'Grade'].map(td).join('')}</tr>${rows.map((r,i)=>`<tr>${[i+1,esc(r.name),...subs.map(s=>s in r.m?r.m[s]+' '+g(r.m[s]):'--'),r.total,r.avg.toFixed(1),form?r.div:g(r.avg)].map(td).join('')}</tr>`).join('')}</table>`;
+  }catch(e){fail(e)}
+}
+function delResult(){const p=picked();if(p&&confirm('Delete '+p.cls+' – '+p.exam+'?'))api(qs(p),'DELETE').then(()=>loadLists(),fail)}
+
+// Assessments: fill marks by hand
+function viewAssessments(){return `<div class="space-y-3"><h1 class="font-display font-extrabold text-2xl">Fill marks</h1>
+<div class="grid sm:grid-cols-3 gap-2"><input id="mC" ${inp} placeholder="Class, e.g. Std 4 East"><input id="mS" ${inp} placeholder="Subject"><input id="mE" ${inp} placeholder="Exam name"></div>
+<button ${btn} onclick="loadMarks()">Load saved marks</button><div id="mRows" class="space-y-2">${markRow().repeat(3)}</div>
+<button ${btn} onclick="el('mRows').insertAdjacentHTML('beforeend',markRow())">Add student</button> <button ${btn} onclick="saveMarks(this)">Save marks</button></div>`}
+function initAssessmentChart(){}
+function markRow(name='',mark=''){return `<div class="mr flex gap-2"><input ${inp} placeholder="Student name" value="${esc(name)}"><input ${inp} style="max-width:110px" type="number" min="0" max="100" placeholder="Mark" value="${esc(mark)}"></div>`}
+function markKey(){const k={cls:el('mC').value.trim(),subject:el('mS').value.trim(),exam:el('mE').value.trim()};if(!k.cls||!k.subject||!k.exam){showToast('Fill class, subject and exam.','error');return null}return k}
+async function loadMarks(){
+  const k=markKey();if(!k)return;
+  try{const rows=(await api(qs(k))).filter(r=>r.subject===k.subject);el('mRows').innerHTML=rows.map(r=>markRow(r.student,r.mark)).join('')||markRow()}catch(e){fail(e)}
+}
+async function saveMarks(b){
+  const k=markKey();if(!k)return;
+  const rows=[...document.querySelectorAll('.mr')].map(r=>({student:r.children[0].value.trim(),subject:k.subject,mark:r.children[1].value})).filter(r=>r.student&&r.mark!=='').map(r=>({...r,mark:+r.mark}));
+  if(!rows.length||rows.some(r=>r.mark<0||r.mark>100))return showToast('Add names with marks from 0 to 100.','error');
+  b.disabled=true;
+  try{await api('/marks','PUT',{...k,rows});showToast('Marks saved.')}catch(e){fail(e)}
+  b.disabled=false;
+}
+</script>
+</body>
+</html>
